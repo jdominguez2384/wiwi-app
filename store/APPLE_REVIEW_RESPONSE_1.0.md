@@ -6,16 +6,18 @@ Apple requested additional information under Guideline 2.1. This is not a report
 
 ## Reply Text
 
-Replace the bracketed recording OS version and attach the physical-device recording before sending.
+The tester reports iOS 26.6.1 for the recording. Verify the video's contents and recorded build, then attach the physical-device recording before sending.
+
+September 6 recording review: the 4m 53.65s video starts by launching WIWI and shows signup. After email confirmation it continues in the browser on getwiwi.com through the tutorial, shift creation/editing, Insights, Settings/help, and account deletion. Request a replacement that returns to the installed WIWI app after confirmation and signs in there before demonstrating those features. The recorded native build number has not been verified. Do not submit the reply below as though this recording demonstrates the native workflow.
 
 ```text
 Hello App Review,
 
 Thank you for the opportunity to provide the requested information for WIWI 1.0. We have attached a physical-device screen recording that begins with app launch and demonstrates the app's typical flow and core features.
 
-1. Recording: The attached recording shows account access, the bilingual tutorial, dashboard, adding and editing a shift, History filters, Insights, Settings/help, and account-deletion controls. The replacement 1.0.0 (4) build does not enable purchases or subscriptions, does not contain public user-generated content, and does not request sensitive device permissions.
+1. Recording: The attached recording shows account access, the bilingual tutorial, dashboard, adding and editing a shift, History filters, Insights, Settings/help, and account-deletion controls. The replacement 1.0.0 (5) build does not enable purchases or subscriptions, does not contain public user-generated content, and does not request sensitive device permissions.
 
-2. Devices tested: iPhone 17 Pro Max running iOS 26.6 before submission, then retested on the same physical device after updating to iOS [RECORDING IOS VERSION] for the attached recording.
+2. Devices tested: iPhone 17 Pro Max running iOS 26.6 before submission. The tester reports iOS 26.6.1 for the attached recording.
 
 3. Functions and audience: WIWI helps delivery, rideshare, and other gig workers estimate net shift earnings after mileage, fuel, vehicle costs, work expenses, and a user-selected tax reserve. It provides earnings-per-hour and earnings-per-mile comparisons so workers can decide which shifts and apps were worthwhile. Results are informational and are not tax, legal, or financial advice.
 
@@ -27,7 +29,7 @@ Thank you for the opportunity to provide the requested information for WIWI 1.0.
 
 7. Authorization: WIWI is not a regulated financial/tax service and contains no protected third-party material, so no authorization documents apply.
 
-We have also expanded the App Review Notes with these details. Please continue the review of build 1.0.0 (4).
+We have also expanded the App Review Notes with these details. Please continue the review of build 1.0.0 (5).
 
 Thank you.
 ```
@@ -38,7 +40,7 @@ Update the iPhone 17 Pro Max from iOS 26.6 to the latest public iOS version befo
 
 1. Start on the iPhone Home Screen and tap WIWI so the recording includes app launch.
 2. Use a disposable test account to demonstrate Create account and email confirmation. The email opens the WIWI website; return to the phone app afterward. Do not recreate or delete the persistent account reserved for Apple's reviewers.
-3. Sign in with that disposable test account.
+3. After the email confirmation page appears, return to the iPhone Home Screen, reopen the installed WIWI app, and sign in with that disposable test account. Do not tap Continue to WIWI on the website; that continues the browser session. Keep the rest of the walkthrough inside the installed app, without a browser address bar.
 4. Briefly advance through the English tutorial and show the Spanish language toggle.
 5. Show Dashboard totals and recent activity.
 6. Add a small fictional shift, including gross earnings, minutes or decimal hours, miles, and an expense.
@@ -55,4 +57,4 @@ Update the iPhone 17 Pro Max from iOS 26.6 to the latest public iOS version befo
 - Attach the video to the App Review Information section or the reviewer reply.
 - Paste the updated text from `store/REVIEW_NOTES.md` into App Review Information > Notes.
 - Replace the English and Spanish descriptions with `store/metadata.json` so 1.0 does not advertise disabled purchases.
-- Install and test build 4, then select it for version 1.0, reply to Apple with the completed Reply Text, and resubmit the review.
+- Install and test build 5, then select it for version 1.0, reply to Apple with the completed Reply Text, and resubmit the review.

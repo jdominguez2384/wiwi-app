@@ -75,9 +75,13 @@
 - [x] Upload billing-disabled iOS build 3 from commit `56fa14d` and confirm it is Ready to Submit in TestFlight.
 - [x] Deploy cross-device signup confirmation, bilingual error states, and confirmation resend (`f6dc1c0`); update Supabase's signup template to use the HTTPS return page for older builds too.
 - [x] Upload iOS build 4 with the confirmation improvements from `f6dc1c0`; GitHub run `34001939412` completed the signed archive and TestFlight upload successfully.
-- [ ] Confirm Apple's processing of build 4 and install it from TestFlight for the physical-device signup walkthrough.
+- [x] Fix tutorial auto-opening for native trailing-slash routes and canceled opening timers (`dfd503e`); all 36 tests and the native export pass.
+- [x] Upload iOS build 5 from `dfd503e`; GitHub run `34148216896` completed the TestFlight upload successfully.
+- [ ] Confirm Apple's processing, install build 5 from TestFlight, and verify automatic tutorial opening after first sign-in on the iPhone.
 - [ ] Update that iPhone to the latest public iOS release, retest WIWI, and capture Apple's requested walkthrough.
-- [ ] Select build 4 for version 1.0, add the complete review notes, attach the recording, reply to Apple, and resubmit.
+- [x] Receive the September 6 walkthrough and tester-reported iOS 26.6.1; inspect sampled frames plus the opening and closing seconds.
+- [ ] Replace the walkthrough: the supplied recording launches WIWI but stays on getwiwi.com after email confirmation. Demonstrate sign-in and the remaining features inside the installed app.
+- [ ] Select build 5 for version 1.0, add the complete review notes, attach the recording, reply to Apple, and resubmit.
 - [ ] Upload purchase-review screenshots and submit the first subscriptions and lifetime purchase with the future billing-enabled app version.
 
 ## Monetization

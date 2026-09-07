@@ -31,6 +31,8 @@
 *.mobileprovision
 /android/keystore.properties
 /store/review-credentials.local.json
+/ScreenRecording_*.MP4
+/store/review-media.local/
 
 # debug
 npm-debug.log*

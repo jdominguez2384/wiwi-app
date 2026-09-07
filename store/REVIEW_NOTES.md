@@ -1,13 +1,13 @@
 # WIWI 1.0 App Review Notes
 
-Paste the text below into App Store Connect after replacing the bracketed device details. Keep review credentials only in Apple's private User name and Password fields.
+Draft: do not submit until a replacement native-app walkthrough is reviewed and attached. The September 6 recording switches to the website after confirmation. Keep review credentials only in Apple's private User name and Password fields.
 
 ```text
 WIWI (Was It Worth It?) helps delivery, rideshare, and other gig workers estimate what a shift paid after mileage, fuel, work expenses, vehicle costs, and a user-selected tax reserve. It shows net earnings plus earnings per hour and mile so workers can compare shifts, apps, weeks, and months. Estimates are informational only and are not tax, legal, or financial advice.
 
 PHYSICAL-DEVICE TESTING AND RECORDING
 - Tested before submission on iPhone 17 Pro Max running iOS 26.6.
-- Retested and recorded on the same physical device after updating to iOS [RECORDING IOS VERSION].
+- Recording OS version reported by the tester: iOS 26.6.1.
 - The attached recording begins at app launch and shows account access, the tutorial, dashboard, adding and editing a shift, History filters, Insights, Settings, language/help, and the account-deletion controls.
 
 REVIEW ACCESS AND MAIN FLOW
@@ -21,7 +21,7 @@ REVIEW ACCESS AND MAIN FLOW
 - Delete an account at Settings > Danger zone: type DELETE, then tap Delete my account. The public deletion instructions are at https://getwiwi.com/delete-account.
 
 PAID FEATURES
-This replacement 1.0.0 (4) build does not enable purchases or subscriptions and contains no paid content. WIWI Pro and purchase surfaces are hidden in this release. RevenueCat billing will only be enabled in a later build after its products pass store review and sandbox testing. There is no external purchase link or alternative payment method.
+This replacement 1.0.0 (5) build does not enable purchases or subscriptions and contains no paid content. WIWI Pro and purchase surfaces are hidden in this release. RevenueCat billing will only be enabled in a later build after its products pass store review and sandbox testing. There is no external purchase link or alternative payment method.
 
 Signup confirmation emails open https://getwiwi.com/auth/confirmed, including when opened on a different device. After confirming, return to WIWI and sign in with the same email and password. The signup and login screens offer a resend-confirmation option.
 
