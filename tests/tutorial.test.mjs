@@ -5,6 +5,7 @@ import {
   getTutorialCopy,
   getTutorialFaqs,
   getTutorialStorageKey,
+  isTutorialAppRoute,
   TUTORIAL_VERSION,
 } from "../lib/tutorial.ts";
 
@@ -17,6 +18,16 @@ const REQUIRED_STEPS = [
   "settings",
   "ready",
 ];
+
+test("first-time tutorial recognizes native trailing-slash routes and web routes", () => {
+  for (const route of ["/dashboard", "/add-shift", "/history", "/insights", "/settings", "/edit-shift", "/edit-shift/shift-123"]) {
+    assert.equal(isTutorialAppRoute(route), true, route);
+    assert.equal(isTutorialAppRoute(`${route}/`), true, `${route}/`);
+  }
+  for (const route of ["/", "/login/", "/signup/", "/auth/confirmed/", "/reset-password/", "/edit-shift-invalid"]) {
+    assert.equal(isTutorialAppRoute(route), false, route);
+  }
+});
 
 test("English and Spanish tutorials cover the same complete workflow", () => {
   const englishSteps = getTutorialCopy("en").steps.map((step) => step.id);

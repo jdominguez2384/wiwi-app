@@ -9,6 +9,7 @@ import { supabase } from "../lib/supabase/client";
 import {
   getTutorialCompletionVersion,
   getTutorialStorageKey,
+  isTutorialAppRoute,
   TUTORIAL_VERSION,
 } from "../lib/tutorial";
 
@@ -17,17 +18,6 @@ type TutorialContextType = {
 };
 
 const TutorialContext = createContext<TutorialContextType | null>(null);
-
-function isAppRoute(pathname: string) {
-  return (
-    pathname === "/dashboard" ||
-    pathname === "/add-shift" ||
-    pathname === "/history" ||
-    pathname === "/insights" ||
-    pathname === "/settings" ||
-    pathname.startsWith("/edit-shift")
-  );
-}
 
 export function TutorialProvider({ children }: { children: React.ReactNode }) {
   const { user, isLoadingUser } = useAuth();
@@ -45,7 +35,7 @@ export function TutorialProvider({ children }: { children: React.ReactNode }) {
     if (
       isLoadingUser ||
       isLoadingLanguage ||
-      !isAppRoute(pathname) ||
+      !isTutorialAppRoute(pathname) ||
       autoShownForUser.current === user.id
     ) {
       return;
@@ -64,11 +54,14 @@ export function TutorialProvider({ children }: { children: React.ReactNode }) {
       localVersion = 0;
     }
 
-    autoShownForUser.current = user.id;
     if (Math.max(metadataVersion, localVersion) < TUTORIAL_VERSION) {
-      const openTimer = window.setTimeout(() => setIsOpen(true), 0);
+      const openTimer = window.setTimeout(() => {
+        autoShownForUser.current = user.id;
+        setIsOpen(true);
+      }, 0);
       return () => window.clearTimeout(openTimer);
     }
+    autoShownForUser.current = user.id;
   }, [isLoadingLanguage, isLoadingUser, pathname, user]);
 
   function openTutorial() {

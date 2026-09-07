@@ -5,6 +5,12 @@ const PRO_TUTORIAL_ENABLED =
 
 export const TUTORIAL_VERSION = 1;
 
+export function isTutorialAppRoute(pathname: string) {
+  const path = pathname.replace(/\/+$/, "");
+  return ["/dashboard", "/add-shift", "/history", "/insights", "/settings", "/edit-shift"].includes(path)
+    || path.startsWith("/edit-shift/");
+}
+
 export type TutorialStepId =
   | "welcome"
   | "home"
