@@ -56,25 +56,7 @@ export default function ForgotPasswordPage() {
       setLanguage={setLanguage}
       disabled={isSending}
       eyebrow={isSpanish ? "Restablecer acceso" : "Reset access"}
-      title={
-        isSpanish ? (
-          <>
-            Recupera tu cuenta y vuelve a ver si{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              valió la pena
-            </span>
-            .
-          </>
-        ) : (
-          <>
-            Recover your account and get back to seeing if it{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              was worth it
-            </span>
-            .
-          </>
-        )
-      }
+      title={isSpanish?"¿Olvidaste tu contraseña?":"Forgot your password?"}
       description={
         isSpanish
           ? "Ingresa el correo con el que te registraste y te enviaremos un enlace para restablecer tu contraseña."
@@ -85,17 +67,17 @@ export default function ForgotPasswordPage() {
         isSpanish ? (
           <>
             Tu historial de turnos sigue{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               listo para ti
-            </span>
+            </em>
             .
           </>
         ) : (
           <>
             Your shift history is still{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               waiting for you
-            </span>
+            </em>
             .
           </>
         )

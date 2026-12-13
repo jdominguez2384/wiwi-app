@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   computeShiftMetrics,
   getShiftTotals,
+  getDailyBreakdown,
   getWeeklyTotals,
 } from "../lib/shiftMetrics.ts";
 
@@ -84,4 +85,29 @@ test("weekly totals include only Monday through Sunday", () => {
   assert.equal(totals.shiftCount, 1);
   assert.equal(totals.net, 72);
   assert.equal(totals.remaining, 428);
+});
+
+test("daily totals span Monday to Sunday across years, retaining losses and empty days", () => {
+  const now = new Date(2027, 0, 3, 23);
+  const shifts = computeShiftMetrics(
+    [
+      makeShift({ date: "2026-12-27" }),
+      makeShift({ date: "2026-12-28" }),
+      makeShift({ date: "2026-12-28", hoursWorked: 2 }),
+      makeShift({ date: "2027-01-03", grossEarnings: 0 }),
+      makeShift({ date: "2027-01-04" }),
+    ],
+    currentSettings
+  );
+  const days = getDailyBreakdown(shifts, now);
+  assert.deepEqual(
+    days.map((d) => d.net),
+    [144, 0, 0, 0, 0, 0, -8]
+  );
+  assert.equal(days[0].hourly, 24);
+  assert.equal(days[0].shiftCount, 2);
+  assert.equal(
+    days.reduce((sum, day) => sum + day.net, 0),
+    getWeeklyTotals(shifts, 500, now).net
+  );
 });

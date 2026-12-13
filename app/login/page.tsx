@@ -67,46 +67,24 @@ export default function LoginPage() {
       setLanguage={setLanguage}
       disabled={isLoading}
       eyebrow={isSpanish ? "Iniciar sesión" : "Sign in"}
-      title={
-        isSpanish ? (
-          <>
-            Entra y descubre si{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              valió la pena
-            </span>
-            .
-          </>
-        ) : (
-          <>
-            Sign in and see if it{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              was worth it
-            </span>
-            .
-          </>
-        )
-      }
-      description={
-        isSpanish
-          ? "Accede a tu cuenta para revisar tus turnos, tu meta semanal y tu pago real por hora."
-          : "Access your account to review shifts, weekly goals, and your true hourly pay."
-      }
+      title={isSpanish ? "Qué bueno verte" : "Welcome back"}
+      description={isSpanish ? "Inicia sesión para revisar tus turnos y tu meta semanal." : "Sign in to review your shifts and weekly goal."}
       sideEyebrow={isSpanish ? "Vuelve a tu panel" : "Back to your dashboard"}
       sideTitle={
         isSpanish ? (
           <>
             Todo tu trabajo gig,{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               explicado con claridad
-            </span>
+            </em>
             .
           </>
         ) : (
           <>
             All your gig work,{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               made easier to read
-            </span>
+            </em>
             .
           </>
         )
@@ -153,7 +131,7 @@ export default function LoginPage() {
               href="/terms"
               className="text-slate-500 transition hover:text-sky-300"
             >
-              {isSpanish ? "Terminos" : "Terms"}
+              {isSpanish ? "Términos" : "Terms"}
             </Link>
           </p>
         </div>

@@ -57,3 +57,19 @@ Apply database changes before deploying client code that depends on them. For th
 - [Terms](https://getwiwi.com/terms)
 - [Support](https://getwiwi.com/support)
 - [Account deletion](https://getwiwi.com/delete-account)
+
+## Offline interface checks
+
+Run these commands in PowerShell from the project root in a dedicated test shell. These fixture values apply only to that shell. The browser tests use local build files, in-memory data and Chrome. Set `CHROME_PATH` if Chrome is installed in a different location.
+
+```powershell
+$env:NEXT_PUBLIC_SUPABASE_URL = "https://wiwi-preview.supabase.co"
+$env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "demo-only"
+$env:NEXT_PUBLIC_SITE_URL = "http://localhost:3218"
+npm run native:build
+node scripts/check-ui.mjs --native
+npm run build
+node scripts/check-ui.mjs
+```
+
+The native build clears the web build directory, so build the web target last. Rebuild with the intended environment before packaging. The checks exercise the calculator, sign-in, day selection, shift creation and editing, history search, deletion, settings, walkthrough, language switching and responsive layouts. They do not verify hosted services, store transactions or device APIs.

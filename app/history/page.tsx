@@ -26,6 +26,7 @@ import {
   formatDateLabel,
   formatMonthLabel,
   getMonthKey,
+  getShiftTotals,
 } from "../../lib/shiftMetrics";
 import { formatMoney } from "../../lib/ui";
 
@@ -54,9 +55,7 @@ export default function HistoryPage() {
   );
 
   const appOptions = useMemo(() => {
-    const uniqueApps = Array.from(
-      new Set(computedShifts.map((shift) => shift.appName))
-    );
+    const uniqueApps = Array.from(new Set(computedShifts.map((shift) => shift.appName)));
     return uniqueApps.sort((a, b) => a.localeCompare(b));
   }, [computedShifts]);
 
@@ -80,8 +79,7 @@ export default function HistoryPage() {
   const filteredShifts = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
     return computedShifts.filter((shift) => {
-      const matchesApp =
-        selectedApp === "all" || shift.appName === selectedApp;
+      const matchesApp = selectedApp === "all" || shift.appName === selectedApp;
       const matchesMonth =
         selectedMonth === "all" || getMonthKey(shift.date) === selectedMonth;
       const matchesSearch =
@@ -93,6 +91,7 @@ export default function HistoryPage() {
     });
   }, [computedShifts, searchTerm, selectedApp, selectedMonth]);
 
+  const summary = getShiftTotals(filteredShifts);
   const hasActiveFilters =
     selectedApp !== "all" || selectedMonth !== "all" || searchTerm.trim() !== "";
 
@@ -112,9 +111,7 @@ export default function HistoryPage() {
 
       removeShift(shiftToDelete.id);
       setShiftToDelete(null);
-      setMessage(
-        isSpanish ? "Turno eliminado con éxito." : "Shift deleted successfully."
-      );
+      setMessage(isSpanish ? "Turno eliminado con éxito." : "Shift deleted successfully.");
     } finally {
       setIsDeleting(false);
     }
@@ -154,19 +151,23 @@ export default function HistoryPage() {
       >
         <PageHero
           title={isSpanish ? "Historial de turnos" : "Shift history"}
-          description={isSpanish ? "Filtra por mes o por app para encontrar un turno." : "Filter by month or app to find a shift."}
+          description={
+            isSpanish
+              ? "Filtra por mes o por app para encontrar un turno."
+              : "Filter by month or app to find a shift."
+          }
           actions={
             <>
               <Link
                 href="/add-shift"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-500 px-6 py-3 text-sm font-semibold text-black transition hover:bg-sky-400"
+                className="desktop-action inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-500 px-6 py-3 text-sm font-semibold text-black transition hover:bg-sky-400"
               >
                 <Plus className="h-4 w-4" />
                 <span>{isSpanish ? "Agregar turno" : "Add shift"}</span>
               </Link>
               <Link
                 href="/insights"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
+                className="desktop-action inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
               >
                 <BarChart3 className="h-4 w-4" />
                 <span>{isSpanish ? "Ver análisis" : "View insights"}</span>
@@ -175,7 +176,9 @@ export default function HistoryPage() {
           }
         />
 
-        {message ? <MessageBanner className="mt-6">{message}</MessageBanner> : null}
+        {message && !shiftToDelete ? (
+          <MessageBanner className="mt-6">{message}</MessageBanner>
+        ) : null}
 
         <Panel className="records">
           <div>
@@ -186,20 +189,24 @@ export default function HistoryPage() {
                     ? "Agrega turnos para empezar a crear tu historial."
                     : "Add shifts to start building your history."
                   : isSpanish
-                    ? `Mostrando ${filteredShifts.length} de ${computedShifts.length} turnos.`
-                    : `Showing ${filteredShifts.length} of ${computedShifts.length} shifts.`}
+                  ? `Mostrando ${filteredShifts.length} de ${computedShifts.length} turnos.`
+                  : `Showing ${filteredShifts.length} of ${computedShifts.length} shifts.`}
               </p>
             </div>
 
             <div className="w-full">
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="filters grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label htmlFor="month" className="mb-2 block text-sm font-medium text-slate-300">
+                  <label
+                    htmlFor="month"
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                  >
                     {isSpanish ? "Filtrar por mes" : "Filter by month"}
                   </label>
                   <div className="relative">
                     <select
-                      id="month" value={selectedMonth}
+                      id="month"
+                      value={selectedMonth}
                       onChange={(event) => setSelectedMonth(event.target.value)}
                       className="block w-full appearance-none rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-sm text-white outline-none transition focus:border-sky-500"
                     >
@@ -217,12 +224,16 @@ export default function HistoryPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="app" className="mb-2 block text-sm font-medium text-slate-300">
+                  <label
+                    htmlFor="app"
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                  >
                     {isSpanish ? "Filtrar por app" : "Filter by app"}
                   </label>
                   <div className="relative">
                     <select
-                      id="app" value={selectedApp}
+                      id="app"
+                      value={selectedApp}
                       onChange={(event) => setSelectedApp(event.target.value)}
                       className="block w-full appearance-none rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-sm text-white outline-none transition focus:border-sky-500"
                     >
@@ -288,8 +299,8 @@ export default function HistoryPage() {
                     ? "No encontramos turnos para esos filtros."
                     : "No shifts match those filters."
                   : isSpanish
-                    ? "Todavía no hay turnos. Agrega el primero para medir si valió la pena."
-                    : "No shifts yet. Add your first one to measure whether it was worth it."}
+                  ? "Todavía no hay turnos. Agrega el primero para medir si valió la pena."
+                  : "No shifts yet. Add your first one to measure whether it was worth it."}
               </p>
               <Link
                 href="/add-shift"
@@ -301,17 +312,37 @@ export default function HistoryPage() {
             </div>
           ) : (
             <div className="mt-6 space-y-3">
+              <div className="history-totals" aria-live="polite">
+                <span>
+                  {isSpanish ? "Neto" : "Net"} <b>{formatMoney(summary.net)}</b>
+                </span>
+                <span>
+                  {summary.totalHours.toFixed(1)} h · {summary.totalMiles.toFixed(1)} mi
+                </span>
+                <b>{formatMoney(summary.hourly)}/h</b>
+              </div>
               {filteredShifts.map((shift) => (
-                <div
-                  key={shift.id}
-                  className="record"
-                >
+                <div key={shift.id} className="record">
                   <div className="record-line">
-                    <div><b>{shift.appName}</b><small>{formatDateLabel(shift.date,locale)}</small></div>
-                    <div>{formatMoney(shift.grossEarnings)}<small>{isSpanish ? "Bruto" : "Gross"}</small></div>
-                    <div>{shift.milesDriven.toFixed(1)} mi<small>{shift.hoursWorked.toFixed(1)} h</small></div>
-                    <div><b>{formatMoney(shift.net)}</b><small>{isSpanish ? "Neto" : "Net"}</small></div>
-                    <div className="text-sky-300"><b>{formatMoney(shift.hourly)}/h</b></div>
+                    <div>
+                      <b>{shift.appName}</b>
+                      <small>{formatDateLabel(shift.date, locale)}</small>
+                    </div>
+                    <div>
+                      {formatMoney(shift.grossEarnings)}
+                      <small>{isSpanish ? "Bruto" : "Gross"}</small>
+                    </div>
+                    <div>
+                      {shift.milesDriven.toFixed(1)} mi
+                      <small>{shift.hoursWorked.toFixed(1)} h</small>
+                    </div>
+                    <div>
+                      <b>{formatMoney(shift.net)}</b>
+                      <small>{isSpanish ? "Neto" : "Net"}</small>
+                    </div>
+                    <div className="text-sky-300">
+                      <b>{formatMoney(shift.hourly)}/h</b>
+                    </div>
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/edit-shift?id=${encodeURIComponent(shift.id)}`}
@@ -370,13 +401,26 @@ export default function HistoryPage() {
         </Panel>
 
         {shiftToDelete ? (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+          <dialog
+            className="confirm"
+            aria-labelledby="confirm-title"
+            ref={(node) => {
+              if (node && !node.open) node.showModal();
+            }}
+            onCancel={(e) => {
+              e.preventDefault();
+              if (!isDeleting) setShiftToDelete(null);
+            }}
+          >
             <div className="w-full max-w-md rounded-[28px] border border-slate-800 bg-slate-950 p-6 shadow-[0_24px_80px_rgba(2,6,23,0.65)]">
               <p className="text-sm uppercase tracking-[0.24em] text-rose-300">
-                {isSpanish ? "Eliminar turno?" : "Delete shift?"}
+                {isSpanish ? "¿Eliminar turno?" : "Delete shift?"}
               </p>
-              <h3 className="mt-3 text-2xl font-black tracking-tight text-white">
-                {isSpanish ? "Seguro?" : "Are you sure?"}
+              <h3
+                id="confirm-title"
+                className="mt-3 text-2xl font-black tracking-tight text-white"
+              >
+                {isSpanish ? "¿Seguro?" : "Are you sure?"}
               </h3>
               <p className="mt-3 text-sm leading-6 text-slate-400">
                 {isSpanish
@@ -384,13 +428,17 @@ export default function HistoryPage() {
                   : "This action cannot be undone."}
               </p>
               <div className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/70 p-4">
-                <p className="truncate text-lg font-semibold text-white" title={shiftToDelete.appName}>
+                <p
+                  className="truncate text-lg font-semibold text-white"
+                  title={shiftToDelete.appName}
+                >
                   {shiftToDelete.appName}
                 </p>
                 <p className="mt-2 text-sm text-slate-400">
                   {formatDateLabel(shiftToDelete.date, locale)}
                 </p>
               </div>
+              {message && <MessageBanner>{message}</MessageBanner>}
               <div className="mt-6 flex gap-3">
                 <button
                   type="button"
@@ -411,12 +459,12 @@ export default function HistoryPage() {
                       ? "Eliminando..."
                       : "Deleting..."
                     : isSpanish
-                      ? "Eliminar"
-                      : "Delete"}
+                    ? "Eliminar"
+                    : "Delete"}
                 </button>
               </div>
             </div>
-          </div>
+          </dialog>
         ) : null}
       </WiwiShell>
     </AuthGuard>

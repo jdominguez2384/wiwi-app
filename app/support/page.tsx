@@ -34,7 +34,7 @@ export default function SupportPage() {
         title={
           <>
             {isSpanish ? "Te ayudamos a volver a tus" : "Let’s get you back to your"}{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="text-sky-400">
               {isSpanish ? "números" : "numbers"}
             </span>
             .

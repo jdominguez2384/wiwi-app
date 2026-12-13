@@ -70,46 +70,24 @@ export default function SignupPage() {
       setLanguage={setLanguage}
       disabled={isSubmitting}
       eyebrow={isSpanish ? "Crear cuenta" : "Create account"}
-      title={
-        isSpanish ? (
-          <>
-            Crea tu cuenta y empieza a ver si{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              valió la pena
-            </span>
-            .
-          </>
-        ) : (
-          <>
-            Create your account and see if it{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              was worth it
-            </span>
-            .
-          </>
-        )
-      }
-      description={
-        isSpanish
-          ? "Empieza a guardar turnos, comparar apps y entender tu ingreso real después de gasolina e impuestos."
-          : "Start saving shifts, comparing apps, and understanding your real pay after gas and taxes."
-      }
+      title={isSpanish ? "Crea tu cuenta" : "Create your account"}
+      description={isSpanish ? "Guarda tu primer turno y compara tus ingresos entre apps." : "Save your first shift and compare what you earn across apps."}
       sideEyebrow={isSpanish ? "Arranca con ventaja" : "Start with an edge"}
       sideTitle={
         isSpanish ? (
           <>
             Convierte cada turno en{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               mejores decisiones
-            </span>
+            </em>
             .
           </>
         ) : (
           <>
             Turn every shift into{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               better decisions
-            </span>
+            </em>
             .
           </>
         )
@@ -151,7 +129,7 @@ export default function SignupPage() {
               href="/terms"
               className="text-slate-500 transition hover:text-sky-300"
             >
-              {isSpanish ? "Terminos" : "Terms"}
+              {isSpanish ? "Términos" : "Terms"}
             </Link>
           </p>
         </div>

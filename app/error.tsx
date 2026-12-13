@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { AlertTriangle, RefreshCw } from "lucide-react";
+import { WiwiMark } from "../components/WiwiMark";
+import { RefreshCw } from "lucide-react";
 
 export default function ErrorPage({
   error,
@@ -17,15 +18,13 @@ export default function ErrorPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-950 p-6 text-white">
-      <div className="w-full max-w-lg rounded-[32px] border border-orange-500/25 bg-slate-900/80 p-8 text-center shadow-2xl shadow-slate-950/60">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-400/25 bg-orange-400/10 text-orange-200">
-          <AlertTriangle className="h-6 w-6" />
-        </div>
+      <div className="w-full max-w-lg text-center">
+        <WiwiMark className="street-mark mx-auto" />
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-orange-200">
-          WIWI hit a roadblock
+          WIWI
         </p>
         <h1 className="mt-3 text-3xl font-black tracking-tight">
-          Your saved data was not changed.
+          This screen couldn’t load.
         </h1>
         <p className="mt-4 text-sm leading-7 text-slate-400">
           Try loading this screen again. If the problem continues, contact WIWI support.

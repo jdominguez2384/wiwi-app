@@ -38,8 +38,7 @@ export function computeShiftMetrics(
     const mpg = shift.mpgSnapshot ?? settings.mpg;
     const gasPrice = shift.gasPriceSnapshot ?? settings.gasPrice;
     const taxRate = shift.taxRateSnapshot ?? settings.taxRate;
-    const fuelCost =
-      mpg > 0 ? (shift.milesDriven / mpg) * gasPrice : 0;
+    const fuelCost = mpg > 0 ? (shift.milesDriven / mpg) * gasPrice : 0;
     const taxAmount = shift.grossEarnings * taxRate;
     const otherExpenses = Math.max(shift.otherExpenses, 0);
     const net = shift.grossEarnings - fuelCost - taxAmount - otherExpenses;
@@ -98,10 +97,7 @@ export function getShiftTotals(shifts: ComputedShift[]): ShiftTotals {
   const gross = shifts.reduce((sum, shift) => sum + shift.grossEarnings, 0);
   const fuel = shifts.reduce((sum, shift) => sum + shift.fuelCost, 0);
   const taxes = shifts.reduce((sum, shift) => sum + shift.taxAmount, 0);
-  const otherExpenses = shifts.reduce(
-    (sum, shift) => sum + shift.otherExpenses,
-    0
-  );
+  const otherExpenses = shifts.reduce((sum, shift) => sum + shift.otherExpenses, 0);
   const net = shifts.reduce((sum, shift) => sum + shift.net, 0);
   const totalHours = shifts.reduce((sum, shift) => sum + shift.hoursWorked, 0);
   const totalMiles = shifts.reduce((sum, shift) => sum + shift.milesDriven, 0);
@@ -131,8 +127,7 @@ export function getWeeklyTotals(
     return shiftDate >= startOfWeek && shiftDate <= endOfWeek;
   });
   const totals = getShiftTotals(thisWeekShifts);
-  const progress =
-    weeklyGoal > 0 ? Math.min((totals.net / weeklyGoal) * 100, 100) : 0;
+  const progress = weeklyGoal > 0 ? Math.min((totals.net / weeklyGoal) * 100, 100) : 0;
   const remaining = Math.max(weeklyGoal - totals.net, 0);
 
   return {
@@ -167,4 +162,29 @@ export function getAppBreakdown(shifts: ComputedShift[]): AppBreakdown[] {
       ...getShiftTotals(appShifts),
     }))
     .sort((a, b) => b.net - a.net);
+}
+
+/** Use local calendar days, including weeks spanning a clock or year change. */
+export function getDailyBreakdown(shifts: ComputedShift[], now = new Date()) {
+  const start = getStartOfWeek(now);
+  const groups = new Map<string, ComputedShift[]>();
+  const end = getEndOfWeek(now);
+  for (const shift of shifts) {
+    const date = new Date(shift.date + "T12:00:00");
+    if (date < start || date > end) continue;
+    const group = groups.get(shift.date) ?? [];
+    group.push(shift);
+    groups.set(shift.date, group);
+  }
+  return Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(start);
+    day.setDate(start.getDate() + index);
+    const key = [
+      day.getFullYear(),
+      String(day.getMonth() + 1).padStart(2, "0"),
+      String(day.getDate()).padStart(2, "0"),
+    ].join("-");
+    const entries = groups.get(key) ?? [];
+    return { key, day, shiftCount: entries.length, ...getShiftTotals(entries) };
+  });
 }

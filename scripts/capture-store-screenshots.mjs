@@ -51,7 +51,7 @@ const capturePages = [
   {
     id: "03-insights",
     route: "/insights",
-    focusText: { "en-US": "Gross earnings", "es-US": "Ganancias brutas" },
+    focusText: { "en-US": "Gross pay", "es-US": "Ingresos brutos" },
   },
   {
     id: "04-add-shift",
@@ -131,8 +131,9 @@ async function signIn(page) {
 
 async function setLanguage(page, language) {
   await page.goto(`${baseUrl}/settings`, { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", {
-    name: language === "es-US" ? "Espanol" : "English",
+  await page.getByRole("button", { name: /^(Account|Cuenta)$/ }).click();
+  await page.locator(".settings-grid:visible").getByRole("button", {
+    name: language === "es-US" ? "Español" : "English",
     exact: true,
   }).click();
   await page.waitForTimeout(500);

@@ -184,7 +184,6 @@ export function CostProfileManager() {
   if (!isPro) {
     return (
       <Panel className="relative overflow-hidden border-sky-500/20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.14),transparent_45%)]" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2 text-sm text-sky-300">

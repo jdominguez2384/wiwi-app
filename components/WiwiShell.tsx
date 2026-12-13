@@ -29,12 +29,18 @@ export function WiwiShell({
   const isSpanish = language === "es";
 
   return (
-    <main className="cab min-h-screen text-white">
+    <main
+      className={cx(
+        "cab min-h-screen text-white",
+        mobileNavigation ? "signed-in" : "public-page"
+      )}
+    >
       <div className="relative z-10">
-        <nav className="sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+        <nav className="masthead sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 lg:px-8">
-            <Link href="/" aria-label="WIWI" className="flex items-center gap-3">
+            <Link href="/" aria-label="WIWI" className="brand">
               <WiwiMark className="street-mark" />
+              <span>Was It Worth It?</span>
             </Link>
 
             <div className="flex min-w-0 items-center justify-end gap-2">
@@ -74,6 +80,17 @@ export function WiwiShell({
                 </>
               ) : null}
 
+              {mobileNavigation && !showLanguageControls && (
+                <button
+                  type="button"
+                  className="quick-language lg:hidden"
+                  disabled={languageDisabled}
+                  onClick={() => setLanguage(isSpanish ? "en" : "es")}
+                >
+                  <Globe size={16} />
+                  {isSpanish ? "English" : "Español"}
+                </button>
+              )}
               {navActions}
             </div>
           </div>
@@ -83,7 +100,7 @@ export function WiwiShell({
 
         <div
           className={cx(
-            "mx-auto max-w-7xl px-4 py-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 lg:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:px-8",
+            "workspace mx-auto max-w-7xl px-4 py-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 lg:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:px-8",
             contentClassName
           )}
         >

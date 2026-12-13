@@ -120,7 +120,7 @@ const tutorialCopy: Record<Language, TutorialCopy> = {
         description:
           "WIWI Free keeps the essential shift workflow. Pro adds advanced comparisons, forecasts, reports, cost profiles, notes, and tags.",
         bullets: [
-          "Open WIWI Pro from Settings to compare plans or use your Pro workspace.",
+          "Open WIWI Pro from Settings → Account to compare plans or use your Pro workspace.",
           "Restore an existing Apple or Google purchase from the Pro page.",
           "Canceling Pro never deletes your saved shifts.",
         ],
@@ -133,8 +133,8 @@ const tutorialCopy: Record<Language, TutorialCopy> = {
           "Set your tax reserve, vehicle MPG, local gas price, and weekly earnings goal before you rely on WIWI's estimates.",
         bullets: [
           "Update gas price whenever prices in your area change.",
-          "Switch between English and Spanish at any time.",
-          "Replay this tutorial and find quick answers here whenever you need help.",
+          "Open Account to switch between English and Spanish.",
+          "Open Help to replay this tutorial or browse common questions.",
         ],
       },
       {
@@ -226,7 +226,7 @@ const tutorialCopy: Record<Language, TutorialCopy> = {
         description:
           "WIWI Free mantiene el flujo esencial de turnos. Pro agrega comparaciones, pronosticos, reportes, perfiles de costos, notas y etiquetas.",
         bullets: [
-          "Abre WIWI Pro desde Ajustes para comparar planes o usar tu centro Pro.",
+          "Abre WIWI Pro desde Ajustes → Cuenta para comparar planes o usar tu centro Pro.",
           "Restaura una compra anterior de Apple o Google desde la pagina Pro.",
           "Cancelar Pro nunca borra tus turnos guardados.",
         ],
@@ -239,7 +239,7 @@ const tutorialCopy: Record<Language, TutorialCopy> = {
           "Configura impuestos, MPG de tu vehículo, precio local de gasolina y meta semanal antes de depender de las estimaciones de WIWI.",
         bullets: [
           "Actualiza la gasolina cuando cambien los precios de tu zona.",
-          "Cambia entre inglés y español en cualquier momento.",
+          "Abre Cuenta para cambiar entre inglés y español.",
           "Repite este tutorial y consulta respuestas rápidas aquí cuando necesites ayuda.",
         ],
       },
@@ -289,7 +289,7 @@ export const tutorialFaqs: Record<Language, TutorialFaq[]> = {
     {
       question: "Where can I change WIWI's language?",
       answer:
-        "Open Settings and choose English or Español. The tutorial and the rest of WIWI will follow your selection.",
+        "In Settings, open Account and choose English or Español. The tutorial and the rest of WIWI will follow your selection.",
     },
   ],
   es: [
@@ -321,7 +321,7 @@ export const tutorialFaqs: Record<Language, TutorialFaq[]> = {
     {
       question: "¿Dónde cambio el idioma de WIWI?",
       answer:
-        "Abre Ajustes y elige English o Español. El tutorial y el resto de WIWI seguirán tu selección.",
+        "En Ajustes, abre Cuenta y elige English o Español. El tutorial y el resto de WIWI seguirán tu selección.",
     },
   ],
 };

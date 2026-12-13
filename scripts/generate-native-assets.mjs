@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
-const background = "#020617";
+const background = "#101211";
 const iconSource = await readFile(path.join(root, "public", "wiwi-icon.svg"));
 const maskableSource = await readFile(
   path.join(root, "public", "wiwi-maskable.svg")

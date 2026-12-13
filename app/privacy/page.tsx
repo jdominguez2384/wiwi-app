@@ -50,7 +50,7 @@ const privacyCopy: Record<
     accessCard: "Protected access",
     accessCardBody: "Supabase manages authentication and database security.",
     deleteCard: "Account deletion",
-    deleteCardBody: "Delete in Settings or use our public request page.",
+    deleteCardBody: "Delete in Settings → Account or use our public request page.",
     sections: [
       {
         title: "Information We Collect",
@@ -117,7 +117,7 @@ const privacyCopy: Record<
     accessCard: "Acceso protegido",
     accessCardBody: "Supabase administra la autenticación y seguridad.",
     deleteCard: "Borrado de cuenta",
-    deleteCardBody: "Borra en Ajustes o usa nuestra página pública.",
+    deleteCardBody: "Borra en Ajustes → Cuenta o usa nuestra página pública.",
     sections: [
       {
         title: "Información que recopilamos",
@@ -211,7 +211,7 @@ export default function PrivacyPage() {
         title={
           <>
             {copy.title}{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="text-sky-400">
               {copy.titleAccent}
             </span>
             .
@@ -247,7 +247,7 @@ export default function PrivacyPage() {
         </div>
       </PageHero>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="policy">
         {copy.sections.map((section) => (
           <Panel key={section.title}>
             <h2 className="text-2xl font-black tracking-tight text-white">

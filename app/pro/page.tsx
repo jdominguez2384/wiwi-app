@@ -13,7 +13,7 @@ import {
   FileDown,
   RefreshCcw,
   ShieldCheck,
-  Sparkles,
+
   Tags,
   Target,
   WalletCards,
@@ -197,7 +197,7 @@ export default function ProPage() {
                   href="/add-shift"
                   className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                   {isSpanish ? "Registrar turno" : "Log a shift"}
                 </Link>
                 {customerInfo?.managementURL ? (
@@ -298,7 +298,7 @@ export default function ProPage() {
                       key={option.key}
                       className={`relative rounded-[2rem] border p-6 ${
                         option.key === "annual"
-                          ? "border-sky-400/50 bg-gradient-to-b from-sky-500/15 to-slate-950 shadow-2xl shadow-sky-950/40"
+                          ? "border-sky-400/50 bg-sky-500/5"
                           : "border-slate-800 bg-slate-950/80"
                       }`}
                     >

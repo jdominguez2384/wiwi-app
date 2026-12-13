@@ -21,12 +21,12 @@ export default function DeleteAccountPage() {
   const steps = isSpanish
     ? [
         { icon: LogIn, title: "Inicia sesión", body: "Entra a WIWI con la cuenta que quieres borrar." },
-        { icon: Settings, title: "Abre Ajustes", body: "Busca la sección Zona de riesgo y selecciona Borrar mi cuenta." },
+        { icon: Settings, title: "Abre Ajustes", body: "En Cuenta, busca la sección Zona de riesgo y selecciona Borrar mi cuenta." },
         { icon: CheckCircle2, title: "Confirma", body: "Escribe DELETE y confirma. Esta acción no se puede deshacer." },
       ]
     : [
         { icon: LogIn, title: "Sign in", body: "Sign in to WIWI with the account you want to delete." },
-        { icon: Settings, title: "Open Settings", body: "Find the Danger zone and select Delete my account." },
+        { icon: Settings, title: "Open Settings", body: "Open Account, find the Danger zone and select Delete my account." },
         { icon: CheckCircle2, title: "Confirm", body: "Type DELETE and confirm. This action cannot be undone." },
       ];
 
@@ -44,7 +44,7 @@ export default function DeleteAccountPage() {
         title={
           <>
             {isSpanish ? "Tú controlas tus" : "You control your"}{" "}
-            <span className="bg-gradient-to-r from-orange-300 to-rose-400 bg-clip-text text-transparent">
+            <span className="text-orange-300">
               {isSpanish ? "datos" : "data"}
             </span>
             .

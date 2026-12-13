@@ -1,4 +1,5 @@
 "use client";
+import { ShiftReceipt } from "../../components/ShiftReceipt";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -18,12 +19,7 @@ import {
   Tags,
 } from "lucide-react";
 import { WiwiShell } from "../../components/WiwiShell";
-import {
-  InputLabel,
-  MessageBanner,
-  PageHero,
-  Panel,
-} from "../../components/WiwiSurface";
+import { InputLabel, MessageBanner, PageHero, Panel } from "../../components/WiwiSurface";
 import { WiwiAppNav, WiwiMobileTabs } from "../../components/WiwiAppNav";
 import { useLanguage } from "../../components/LanguageProvider";
 import { useShifts } from "../../components/ShiftProvider";
@@ -39,12 +35,7 @@ import {
   getPositiveNumber,
   isNonNegativeDecimalInput,
 } from "../../lib/shiftForm";
-import { formatMoney } from "../../lib/ui";
-import {
-  getCalculationSnapshot,
-  mapShiftRow,
-  type ShiftRow,
-} from "../../lib/shiftRecord";
+import { getCalculationSnapshot, mapShiftRow, type ShiftRow } from "../../lib/shiftRecord";
 
 const APP_OPTIONS = [
   "DoorDash",
@@ -75,7 +66,7 @@ export default function AddShiftPage() {
   const [grossEarnings, setGrossEarnings] = useState("");
   const [hoursWorked, setHoursWorked] = useState("");
   const [milesDriven, setMilesDriven] = useState("");
-  const [otherExpenses, setOtherExpenses] = useState("");
+  const [otherExpenses, setOtherExpenses] = useState("0");
   const [selectedProfileId, setSelectedProfileId] = useState("");
   const [notes, setNotes] = useState("");
   const [tags, setTags] = useState("");
@@ -102,14 +93,10 @@ export default function AddShiftPage() {
       ? (milesAmount / calculationSettings.mpg) * calculationSettings.gasPrice
       : 0;
   const taxSetAside = grossAmount * calculationSettings.taxRate;
-  const netEarnings =
-    grossAmount - fuelCost - taxSetAside - otherExpensesAmount;
+  const netEarnings = grossAmount - fuelCost - taxSetAside - otherExpensesAmount;
   const realHourlyRate = hoursAmount > 0 ? netEarnings / hoursAmount : 0;
 
-  function updateDecimalValue(
-    value: string,
-    setter: (nextValue: string) => void
-  ) {
+  function updateDecimalValue(value: string, setter: (nextValue: string) => void) {
     if (isNonNegativeDecimalInput(value)) {
       setter(value);
     }
@@ -132,9 +119,29 @@ export default function AddShiftPage() {
       otherExpensesValue === null
     ) {
       setMessage(
-        isSpanish
-          ? "Usa valores validos: ganancias, millas y gastos no pueden ser negativos, y las horas deben ser mayores que cero."
-          : "Use valid values: earnings, miles, and expenses cannot be negative, and hours must be greater than zero."
+        !date
+          ? isSpanish
+            ? "Elige la fecha del turno."
+            : "Choose a shift date."
+          : !appName
+          ? isSpanish
+            ? "Elige una app."
+            : "Choose the app you worked with."
+          : grossValue === null
+          ? isSpanish
+            ? "Ingresa el pago bruto."
+            : "Enter your gross earnings."
+          : hoursValue === null
+          ? isSpanish
+            ? "Las horas deben ser mayores que cero."
+            : "Enter more than zero hours."
+          : milesValue === null
+          ? isSpanish
+            ? "Ingresa las millas recorridas."
+            : "Enter the miles driven."
+          : isSpanish
+          ? "Ingresa los gastos o 0 si no hubo gastos."
+          : "Enter other expenses, or 0 if you had none."
       );
       return;
     }
@@ -143,9 +150,7 @@ export default function AddShiftPage() {
 
     try {
       if (!user) {
-        setMessage(
-          isSpanish ? "Debes iniciar sesión." : "You must be signed in."
-        );
+        setMessage(isSpanish ? "Debes iniciar sesión." : "You must be signed in.");
         return;
       }
 
@@ -186,7 +191,6 @@ export default function AddShiftPage() {
     }
   }
 
-
   return (
     <AuthGuard>
       <WiwiShell
@@ -199,12 +203,16 @@ export default function AddShiftPage() {
       >
         <PageHero
           title={isSpanish ? "Agregar turno" : "Add shift"}
-          description={isSpanish ? "Se aplican tus ajustes de gasolina e impuestos." : "Your fuel and tax settings apply automatically."}
+          description={
+            isSpanish
+              ? "Se aplican tus ajustes de gasolina e impuestos."
+              : "Your fuel and tax settings apply automatically."
+          }
           actions={
             <>
               <Link
                 href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
+                className="desktop-action inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>{isSpanish ? "Volver al panel" : "Back to dashboard"}</span>
@@ -212,7 +220,7 @@ export default function AddShiftPage() {
 
               <Link
                 href="/settings"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
+                className="desktop-action inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
               >
                 <Settings2 className="h-4 w-4" />
                 <span>{isSpanish ? "Editar ajustes" : "Edit settings"}</span>
@@ -221,11 +229,8 @@ export default function AddShiftPage() {
           }
         />
 
-        {message ? <MessageBanner className="mt-6">{message}</MessageBanner> : null}
-
-        <div className="entry">
+        <div className="entry" onChange={() => setMessage("")}>
           <Panel className="entry-sheet">
-
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="min-w-0 space-y-2">
                 <InputLabel
@@ -269,7 +274,6 @@ export default function AddShiftPage() {
                 </select>
               </div>
             </div>
-
             {isPro && costProfiles.length > 0 ? (
               <div className="mt-6 min-w-0 space-y-2">
                 <InputLabel
@@ -296,7 +300,6 @@ export default function AddShiftPage() {
                 </select>
               </div>
             ) : null}
-
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="min-w-0 space-y-2">
                 <InputLabel
@@ -339,9 +342,7 @@ export default function AddShiftPage() {
                   className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-500 disabled:opacity-60"
                 />
                 <p className="text-xs leading-5 text-slate-500">
-                  {isSpanish
-                    ? "Usa decimales para minutos, como 0.5 para 30 minutos."
-                    : "Use decimals for minutes, like 0.5 for 30 minutes."}
+                  {isSpanish ? "30 min = 0.5 h" : "30 min = 0.5 h"}
                 </p>
               </div>
 
@@ -375,26 +376,24 @@ export default function AddShiftPage() {
                 </InputLabel>
                 <input
                   id="shift-other-expenses"
+                  onFocus={(e) => {
+                    if (e.target.value === "0") e.target.select();
+                  }}
                   type="number"
                   inputMode="decimal"
                   step="0.01"
                   min="0"
                   value={otherExpenses}
-                  onChange={(e) =>
-                    updateDecimalValue(e.target.value, setOtherExpenses)
-                  }
+                  onChange={(e) => updateDecimalValue(e.target.value, setOtherExpenses)}
                   disabled={isSaving}
                   placeholder="0.00"
                   className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-500 disabled:opacity-60"
                 />
                 <p className="text-xs leading-5 text-slate-500">
-                  {isSpanish
-                    ? "Incluye peajes, estacionamiento u otros costos de este turno."
-                    : "Include tolls, parking, or other costs from this shift."}
+                  {isSpanish ? "Peajes, estacionamiento, etc." : "Tolls, parking, etc."}
                 </p>
               </div>
             </div>
-
             {isPro ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="min-w-0 space-y-2">
@@ -432,7 +431,9 @@ export default function AddShiftPage() {
                     onChange={(event) => setTags(event.target.value)}
                     maxLength={500}
                     disabled={isSaving}
-                    placeholder={isSpanish ? "lluvia, noche, aeropuerto" : "rain, night, airport"}
+                    placeholder={
+                      isSpanish ? "lluvia, noche, aeropuerto" : "rain, night, airport"
+                    }
                     className="block w-full rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-sky-500 disabled:opacity-60"
                   />
                   <p className="text-xs leading-5 text-slate-500">
@@ -443,29 +444,21 @@ export default function AddShiftPage() {
                 </div>
               </div>
             ) : null}
-
-            <div className="slip">
-                <div aria-live="polite">
-                  <span className="stamp">{isSpanish ? "Pago neto por hora" : "Real hourly pay"}</span>
-                  <strong>{hoursAmount > 0 && grossEarnings !== "" ? formatMoney(realHourlyRate) : "—"}{hoursAmount > 0 && grossEarnings !== "" && <small>/h</small>}</strong>
-                </div>
-                <dl>
-                  {([
-                    [isSpanish ? "Bruto" : "Gross pay",grossAmount],
-                    [isSpanish ? "Gasolina" : "Fuel",-fuelCost],
-                    [isSpanish ? "Reserva fiscal" : "Tax set-aside",-taxSetAside],
-                    [isSpanish ? "Otros gastos" : "Other expenses",-otherExpensesAmount],
-                    [isSpanish ? "Neto estimado" : "Estimated net",netEarnings],
-                  ] as const).map(([label,amount])=><div key={label}><dt>{label}</dt><dd>{formatMoney(amount)}</dd></div>)}
-                </dl>
-                <details>
-                  <summary>{isSpanish ? "Cómo se calcula" : "How this is calculated"}</summary>
-                  <p>{selectedProfile ? selectedProfile.name + " · " : ""}{calculationSettings.mpg} mpg · {formatMoney(calculationSettings.gasPrice)}/gal</p>
-                  <p>{isSpanish ? "Reserva sobre el bruto" : "Set aside from gross"} · {Number((calculationSettings.taxRate * 100).toFixed(2))}%</p>
-                </details>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
+            <ShiftReceipt
+              isSpanish={isSpanish}
+              rate={hoursAmount > 0 && grossEarnings !== "" ? realHourlyRate : null}
+              grossAmount={grossAmount}
+              fuelCost={fuelCost}
+              taxSetAside={taxSetAside}
+              otherExpensesAmount={otherExpensesAmount}
+              netEarnings={netEarnings}
+              profileName={selectedProfile?.name}
+              mpg={calculationSettings.mpg}
+              gasPrice={calculationSettings.gasPrice}
+              taxRate={calculationSettings.taxRate}
+            />
+            {message && <MessageBanner>{message}</MessageBanner>}{" "}
+            <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={handleSave}
@@ -479,8 +472,8 @@ export default function AddShiftPage() {
                       ? "Guardando..."
                       : "Saving..."
                     : isSpanish
-                      ? "Guardar turno"
-                      : "Save shift"}
+                    ? "Guardar turno"
+                    : "Save shift"}
                 </span>
               </button>
 
@@ -492,8 +485,7 @@ export default function AddShiftPage() {
               </Link>
             </div>
           </Panel>
-
-          </div>
+        </div>
       </WiwiShell>
     </AuthGuard>
   );

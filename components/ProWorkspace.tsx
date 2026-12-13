@@ -205,7 +205,6 @@ export function ProWorkspace() {
   return (
     <div className="mt-8 space-y-6">
       <Panel className="relative overflow-hidden border-sky-500/20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.16),transparent_42%)]" />
         <div className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-2 text-sm text-sky-300">
@@ -310,7 +309,7 @@ export function ProWorkspace() {
                   </p>
                   <div className="flex h-44 items-end overflow-hidden rounded-t-xl bg-slate-900">
                     <div
-                      className="w-full rounded-t-xl bg-gradient-to-t from-blue-600 to-sky-300"
+                      className="w-full rounded-t-xl bg-[#b6c3ff]"
                       style={{ height: `${height}%` }}
                     />
                   </div>
@@ -377,7 +376,7 @@ export function ProWorkspace() {
                   </span>
                   <div className="h-3 overflow-hidden rounded-full bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-sky-400 to-blue-500"
+                      className="h-full rounded-full bg-sky-500"
                       style={{ width: `${width}%` }}
                     />
                   </div>

@@ -20,18 +20,12 @@ import {
   PlayCircle,
   Settings as SettingsIcon,
   ShieldCheck,
-  Sparkles,
+  Check,
   Target,
   Trash2,
-  TrendingUp,
 } from "lucide-react";
 import { WiwiShell } from "../../components/WiwiShell";
-import {
-  InputLabel,
-  MessageBanner,
-  PageHero,
-  Panel,
-} from "../../components/WiwiSurface";
+import { InputLabel, MessageBanner, PageHero, Panel } from "../../components/WiwiSurface";
 import { WiwiAppNav, WiwiMobileTabs } from "../../components/WiwiAppNav";
 import { useLanguage } from "../../components/LanguageProvider";
 import { usePlan } from "../../components/PlanProvider";
@@ -50,11 +44,7 @@ import {
   getPositiveNumber,
   isNonNegativeDecimalInput,
 } from "../../lib/shiftForm";
-import {
-  getPlanName,
-  getPlanSummary,
-  getProPreviewFeatures,
-} from "../../lib/plans";
+import { getPlanName, getPlanSummary, getProPreviewFeatures } from "../../lib/plans";
 import { supabase } from "../../lib/supabase/client";
 import { getTutorialFaqs } from "../../lib/tutorial";
 import { cx, formatMoney } from "../../lib/ui";
@@ -62,11 +52,7 @@ import { cx, formatMoney } from "../../lib/ui";
 export default function SettingsPage() {
   const { language, setLanguage } = useLanguage();
   const { plan, isLoadingPlan } = usePlan();
-  const {
-    customerInfo,
-    hasStoreProEntitlement,
-    manageSubscription,
-  } = useBilling();
+  const { customerInfo, hasStoreProEntitlement, manageSubscription } = useBilling();
   const { settings, updateSettings } = useSettings();
   const { user } = useAuth();
   const { openTutorial } = useTutorial();
@@ -79,6 +65,7 @@ export default function SettingsPage() {
   const [mpg, setMpg] = useState("");
   const [gasPrice, setGasPrice] = useState("");
   const [weeklyGoal, setWeeklyGoal] = useState("");
+  const [section, setSection] = useState<"costs" | "account" | "help">("costs");
   const [message, setMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -106,13 +93,11 @@ export default function SettingsPage() {
     const gross = 100;
     const milesDriven = 20;
     const hoursWorked = 4;
-    const fuelCost =
-      previewMpg > 0 ? (milesDriven / previewMpg) * previewGasPrice : 0;
+    const fuelCost = previewMpg > 0 ? (milesDriven / previewMpg) * previewGasPrice : 0;
     const taxSetAside = gross * previewTaxRate;
     const net = gross - fuelCost - taxSetAside;
     const hourly = hoursWorked > 0 ? net / hoursWorked : 0;
-    const shiftsToGoal =
-      previewWeeklyGoal > 0 && net > 0 ? previewWeeklyGoal / net : 0;
+    const shiftsToGoal = previewWeeklyGoal > 0 && net > 0 ? previewWeeklyGoal / net : 0;
 
     return {
       gross,
@@ -126,10 +111,7 @@ export default function SettingsPage() {
     };
   }, [previewGasPrice, previewMpg, previewTaxRate, previewWeeklyGoal]);
 
-  function updateDecimalValue(
-    value: string,
-    setter: (nextValue: string) => void
-  ) {
+  function updateDecimalValue(value: string, setter: (nextValue: string) => void) {
     if (isNonNegativeDecimalInput(value)) {
       setter(value);
     }
@@ -139,9 +121,7 @@ export default function SettingsPage() {
     setMessage("");
 
     if (!user) {
-      setMessage(
-        isSpanish ? "Debes iniciar sesión." : "You must be signed in."
-      );
+      setMessage(isSpanish ? "Debes iniciar sesión." : "You must be signed in.");
       return;
     }
 
@@ -157,9 +137,7 @@ export default function SettingsPage() {
       weeklyGoalNumber === null
     ) {
       setMessage(
-        isSpanish
-          ? "Por favor ingresa números válidos."
-          : "Please enter valid numbers."
+        isSpanish ? "Por favor ingresa números válidos." : "Please enter valid numbers."
       );
       return;
     }
@@ -243,9 +221,9 @@ export default function SettingsPage() {
           Authorization: `Bearer ${session.access_token}`,
         },
       });
-      const payload = (await response
-        .json()
-        .catch(() => null)) as { error?: string } | null;
+      const payload = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
 
       if (!response.ok) {
         setMessage(
@@ -284,11 +262,15 @@ export default function SettingsPage() {
       >
         <PageHero
           title={isSpanish ? "Ajustes" : "Settings"}
-          description={isSpanish ? "Ajusta tu meta semanal, los gastos de gasolina y la reserva fiscal." : "Set your weekly goal, fuel costs and tax reserve."}
+          description={
+            isSpanish
+              ? "Ajusta tus cálculos, idioma y cuenta."
+              : "Manage your estimates, language and account."
+          }
           actions={
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
+              className="desktop-action inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>{isSpanish ? "Volver al panel" : "Back to dashboard"}</span>
@@ -296,161 +278,257 @@ export default function SettingsPage() {
           }
         />
 
-        {message ? <MessageBanner className="mt-6">{message}</MessageBanner> : null}
+        <div
+          className="settings-switch"
+          role="group"
+          aria-label={isSpanish ? "Ajustes" : "Settings"}
+        >
+          {(
+            [
+              ["costs", isSpanish ? "Cálculos" : "Calculations"],
+              ["account", isSpanish ? "Cuenta" : "Account"],
+              ["help", isSpanish ? "Ayuda" : "Help"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={section === key}
+              disabled={isSaving || isSigningOut || isDeletingAccount}
+              onClick={() => {
+                if (section !== key) {
+                  setSection(key);
+                  setMessage("");
+                  setDeleteConfirmation("");
+                }
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="settings-grid" hidden={section !== "costs"}>
+          <div>
+            <Panel>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
+                <SettingsIcon className="h-4 w-4 text-sky-400" />
+                <span>{isSpanish ? "Tus cálculos" : "Your calculations"}</span>
+              </div>
 
-        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(340px,1fr)]">
-          <div className="grid min-w-0 gap-5">
-          <Panel>
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <SettingsIcon className="h-4 w-4 text-sky-400" />
-              <span>{isSpanish ? "Tus cálculos" : "Your calculations"}</span>
-            </div>
+              <div className="cost-fields mt-6 grid gap-5 md:grid-cols-2">
+                <div className="space-y-2">
+                  <InputLabel
+                    htmlFor="settings-tax-rate"
+                    icon={<Percent className="h-4 w-4 text-slate-400" />}
+                  >
+                    {isSpanish ? "Reserva fiscal" : "Tax set-aside"}
+                  </InputLabel>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div className="space-y-2">
-                <InputLabel
-                  htmlFor="settings-tax-rate"
-                  icon={<Percent className="h-4 w-4 text-slate-400" />}
-                >
-                  {isSpanish
-                    ? "¿Cuánto quieres apartar para impuestos?"
-                    : "How much do you want to set aside for taxes?"}
-                </InputLabel>
+                  <div className="relative">
+                    <input
+                      id="settings-tax-rate"
+                      type="number"
+                      step="1"
+                      min="0"
+                      max="100"
+                      inputMode="numeric"
+                      value={taxRatePercent}
+                      onChange={(e) =>
+                        updateDecimalValue(e.target.value, setTaxRatePercent)
+                      }
+                      disabled={isSaving}
+                      className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
+                    />
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500">
+                      %
+                    </span>
+                  </div>
 
-                <div className="relative">
+                  <p className="text-xs leading-5 text-slate-500">
+                    {isSpanish
+                      ? "Porcentaje del ingreso bruto."
+                      : "A percentage of gross pay."}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <InputLabel
+                    htmlFor="settings-mpg"
+                    icon={<Fuel className="h-4 w-4 text-slate-400" />}
+                  >
+                    {isSpanish ? "Millas por galón" : "Vehicle MPG"}
+                  </InputLabel>
                   <input
-                    id="settings-tax-rate"
+                    id="settings-mpg"
+                    type="number"
+                    step="0.1"
+                    min="0.1"
+                    inputMode="decimal"
+                    value={mpg}
+                    onChange={(e) => updateDecimalValue(e.target.value, setMpg)}
+                    disabled={isSaving}
+                    className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
+                  />
+                  <p className="text-xs leading-5 text-slate-500">
+                    {isSpanish
+                      ? "Promedio de tu vehículo."
+                      : "Your average miles per gallon."}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <InputLabel
+                    htmlFor="settings-gas-price"
+                    icon={<Fuel className="h-4 w-4 text-slate-400" />}
+                  >
+                    {isSpanish ? "Precio de gasolina" : "Gas price"}
+                  </InputLabel>
+                  <input
+                    id="settings-gas-price"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    inputMode="decimal"
+                    value={gasPrice}
+                    onChange={(e) => updateDecimalValue(e.target.value, setGasPrice)}
+                    disabled={isSaving}
+                    className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
+                  />
+                  <p className="text-xs leading-5 text-slate-500">
+                    {isSpanish ? "Precio por galón en dólares." : "Dollars per gallon."}
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <InputLabel
+                    htmlFor="settings-weekly-goal"
+                    icon={<Target className="h-4 w-4 text-slate-400" />}
+                  >
+                    {isSpanish ? "Meta semanal" : "Weekly goal"}
+                  </InputLabel>
+                  <input
+                    id="settings-weekly-goal"
                     type="number"
                     step="1"
                     min="0"
-                    max="100"
-                    inputMode="numeric"
-                    value={taxRatePercent}
-                    onChange={(e) =>
-                      updateDecimalValue(e.target.value, setTaxRatePercent)
-                    }
+                    inputMode="decimal"
+                    value={weeklyGoal}
+                    onChange={(e) => updateDecimalValue(e.target.value, setWeeklyGoal)}
                     disabled={isSaving}
-                    className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
+                    className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
                   />
-                  <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-500">
-                    %
-                  </span>
+                  <p className="text-xs leading-5 text-slate-500">
+                    {isSpanish
+                      ? "Neto en dólares. Usa 0 para desactivar."
+                      : "Net dollars. Set to 0 to turn off."}
+                  </p>
                 </div>
-
-                <p className="text-xs leading-5 text-slate-500">
-                  {isSpanish
-                    ? "Empieza con 20% si no estás seguro. Muchos trabajadores gig usan entre 20% y 30%."
-                    : "Start with 20% if you are unsure. Many gig workers use somewhere between 20% and 30%."}
-                </p>
               </div>
 
-              <div className="space-y-2">
-                <InputLabel
-                  htmlFor="settings-mpg"
-                  icon={<Fuel className="h-4 w-4 text-slate-400" />}
-                >
-                  {isSpanish ? "Millas por galón" : "Vehicle MPG"}
-                </InputLabel>
-                <input
-                  id="settings-mpg"
-                  type="number"
-                  step="0.1"
-                  min="0.1"
-                  inputMode="decimal"
-                  value={mpg}
-                  onChange={(e) => updateDecimalValue(e.target.value, setMpg)}
+              {message && <MessageBanner className="mt-5">{message}</MessageBanner>}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={handleSave}
                   disabled={isSaving}
-                  className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
-                />
-                <p className="text-xs leading-5 text-slate-500">
-                  {isSpanish
-                    ? "WIWI usa este número para estimar cuánto te costó la gasolina en cada turno."
-                    : "WIWI uses this number to estimate how much fuel each shift really cost you."}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <InputLabel
-                  htmlFor="settings-gas-price"
-                  icon={<Fuel className="h-4 w-4 text-slate-400" />}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-sky-400 disabled:opacity-60"
                 >
-                  {isSpanish ? "Precio de gasolina" : "Gas price"}
-                </InputLabel>
-                <input
-                  id="settings-gas-price"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  inputMode="decimal"
-                  value={gasPrice}
-                  onChange={(e) =>
-                    updateDecimalValue(e.target.value, setGasPrice)
-                  }
-                  disabled={isSaving}
-                  className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
-                />
-                <p className="text-xs leading-5 text-slate-500">
-                  {isSpanish
-                    ? "Actualízalo cuando cambie el precio local para que tus resultados se mantengan honestos."
-                    : "Update this when local gas prices change so your results stay honest."}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <InputLabel
-                  htmlFor="settings-weekly-goal"
-                  icon={<Target className="h-4 w-4 text-slate-400" />}
-                >
-                  {isSpanish ? "Meta semanal" : "Weekly goal"}
-                </InputLabel>
-                <input
-                  id="settings-weekly-goal"
-                  type="number"
-                  step="1"
-                  min="0"
-                  inputMode="decimal"
-                  value={weeklyGoal}
-                  onChange={(e) =>
-                    updateDecimalValue(e.target.value, setWeeklyGoal)
-                  }
-                  disabled={isSaving}
-                  className="block w-full min-w-0 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-sky-500 disabled:opacity-60"
-                />
-                <p className="text-xs leading-5 text-slate-500">
-                  {isSpanish
-                    ? "Tu panel usará esta meta para mostrar cuánto te falta para cerrar la semana."
-                    : "Your dashboard uses this to show how far you are from closing out the week."}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={handleSave}
-                disabled={isSaving}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-sky-400 disabled:opacity-60"
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>
-                  {isSaving
-                    ? isSpanish
-                      ? "Guardando..."
-                      : "Saving..."
-                    : isSpanish
+                  <Check className="h-4 w-4" />
+                  <span>
+                    {isSaving
+                      ? isSpanish
+                        ? "Guardando..."
+                        : "Saving..."
+                      : isSpanish
                       ? "Guardar ajustes"
                       : "Save settings"}
+                  </span>
+                </button>
+
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center justify-center rounded-2xl border border-slate-700 bg-slate-950 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
+                >
+                  {isSpanish ? "Cancelar" : "Cancel"}
+                </Link>
+              </div>
+            </Panel>{" "}
+            <div className="empty:hidden">
+              <CostProfileManager />
+            </div>
+          </div>
+          <div>
+            <Panel className="settings-example">
+              <div className="stamp">
+                {isSpanish ? "Turno de ejemplo" : "Example shift"}
+              </div>
+              <h2>
+                {formatMoney(exampleShift.hourly)}
+                <small>/h</small>
+              </h2>
+              <p>{isSpanish ? "4 horas · 20 millas" : "4 hours · 20 miles"}</p>
+              <dl>
+                {(
+                  [
+                    [isSpanish ? "Bruto" : "Gross pay", exampleShift.gross],
+                    [isSpanish ? "Gasolina" : "Fuel", -exampleShift.fuelCost],
+                    [
+                      isSpanish ? "Reserva fiscal" : "Tax set-aside",
+                      -exampleShift.taxSetAside,
+                    ],
+                    [isSpanish ? "Neto estimado" : "Estimated net", exampleShift.net],
+                  ] as const
+                ).map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{formatMoney(value)}</dd>
+                  </div>
+                ))}
+              </dl>
+              {previewWeeklyGoal > 0 && (
+                <p>
+                  {isSpanish ? "Turnos para la meta" : "Shifts to goal"} ·{" "}
+                  {Number.isFinite(exampleShift.shiftsToGoal) &&
+                  exampleShift.shiftsToGoal > 0
+                    ? exampleShift.shiftsToGoal.toFixed(1)
+                    : "—"}
+                </p>
+              )}
+            </Panel>
+          </div>
+        </div>
+        <div className="settings-grid" hidden={section !== "account"}>
+          <div>
+            <Panel>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
+                <LogOut className="h-4 w-4 text-sky-400" />
+                <span>{isSpanish ? "Cuenta" : "Account"}</span>
+              </div>
+
+              <p className="mt-4 text-sm leading-6 text-slate-400">
+                {isSpanish
+                  ? "Cierra sesión desde aquí cuando uses WIWI en un teléfono compartido."
+                  : "Sign out here when you are using WIWI on a shared phone."}
+              </p>
+
+              <button
+                type="button"
+                onClick={handleSignOut}
+                disabled={isSaving || isSigningOut || isDeletingAccount}
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white disabled:opacity-60"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>
+                  {isSigningOut
+                    ? isSpanish
+                      ? "Saliendo..."
+                      : "Signing out..."
+                    : isSpanish
+                    ? "Cerrar sesión"
+                    : "Sign out"}
                 </span>
               </button>
-
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center rounded-2xl border border-slate-700 bg-slate-950 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white"
-              >
-                {isSpanish ? "Cancelar" : "Cancel"}
-              </Link>
-            </div>
-          </Panel>
+            </Panel>{" "}
             <Panel>
               <div className="flex items-center gap-2 text-sm text-slate-400">
                 <Globe className="h-4 w-4 text-sky-400" />
@@ -488,172 +566,12 @@ export default function SettingsPage() {
                       : "border-slate-700 bg-slate-950 text-white hover:border-sky-500/40"
                   )}
                 >
-                  Espanol
+                  Español
                 </button>
               </div>
-            </Panel>
-            <Panel className="relative overflow-hidden border-sky-500/20">
-
-              <div className="relative">
-                <div className="flex items-center gap-2 text-sm text-slate-400">
-                  <BookOpen className="h-4 w-4 text-sky-400" />
-                  <span>{isSpanish ? "Ayuda y tutorial" : "Help and tutorial"}</span>
-                </div>
-
-                <h2 className="mt-4 text-xl font-black tracking-tight text-white">
-                  {isSpanish ? "¿Necesitas una guía rápida?" : "Need a quick refresher?"}
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-slate-400">
-                  {isSpanish
-                    ? "Repite el recorrido completo de WIWI en cualquier momento. Tu información y tus turnos no cambiarán."
-                    : "Replay the complete WIWI walkthrough anytime. Your settings and saved shifts will not change."}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={openTutorial}
-                  disabled={isSaving || isSigningOut || isDeletingAccount}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
-                >
-                  <PlayCircle className="h-4 w-4" />
-                  <span>
-                    {isSpanish ? "Repetir tutorial de WIWI" : "Replay WIWI tutorial"}
-                  </span>
-                </button>
-
-                <div className="mt-7 border-t border-slate-800 pt-6">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                    <CircleHelp className="h-4 w-4 text-sky-400" />
-                    <span>{isSpanish ? "Respuestas rápidas" : "Quick answers"}</span>
-                  </div>
-
-                  <div className="mt-4 space-y-2">
-                    {faqItems.map((item) => (
-                      <details
-                        key={item.question}
-                        className="group rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 open:border-sky-500/25"
-                      >
-                        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 text-sm font-semibold leading-6 text-slate-200 marker:hidden">
-                          <span>{item.question}</span>
-                          <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180 group-open:text-sky-300" />
-                        </summary>
-                        <p className="mt-3 border-t border-slate-800 pt-3 text-sm leading-6 text-slate-400">
-                          {item.answer}
-                        </p>
-                      </details>
-                    ))}
-                  </div>
-
-                  <Link
-                    href="/support"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition hover:text-sky-200"
-                  >
-                    <LifeBuoy className="h-4 w-4" />
-                    <span>{isSpanish ? "Más ayuda y soporte" : "More help and support"}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </Panel>
-        <div className="empty:hidden">
-          <CostProfileManager />
-        </div>
-          </div>
-          <div className="grid min-w-0 gap-5">
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <TrendingUp className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Ejemplo rápido" : "Quick example"}</span>
-              </div>
-
-              <div className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/70 p-5">
-                <p className="text-sm text-slate-400">
-                  {isSpanish ? "Turno de ejemplo" : "Example shift"}
-                </p>
-                <p className="mt-2 text-4xl font-black tracking-tight text-white">
-                  {formatMoney(exampleShift.net)}
-                </p>
-                <p className="mt-2 text-sm text-slate-400">
-                  {isSpanish
-                    ? `${formatMoney(exampleShift.hourly)} por hora después de ${formatMoney(exampleShift.fuelCost)} en gasolina y ${formatMoney(exampleShift.taxSetAside)} apartados.`
-                    : `${formatMoney(exampleShift.hourly)} per hour after ${formatMoney(exampleShift.fuelCost)} in fuel and ${formatMoney(exampleShift.taxSetAside)} set aside.`}
-                </p>
-              </div>
-
-              <div className="mt-5 space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Bruto del ejemplo" : "Example gross"}
-                  </span>
-                  <span className="font-semibold text-white">
-                    {formatMoney(exampleShift.gross)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Neto del ejemplo" : "Example net"}
-                  </span>
-                  <span className="font-semibold text-emerald-300">
-                    {formatMoney(exampleShift.net)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Turnos para la meta" : "Shifts to goal"}
-                  </span>
-                  <span className="font-semibold text-sky-300">
-                    {Number.isFinite(exampleShift.shiftsToGoal) && exampleShift.shiftsToGoal > 0
-                      ? exampleShift.shiftsToGoal.toFixed(1)
-                      : "0.0"}
-                  </span>
-                </div>
-              </div>
-            </Panel>
-
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <Target className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Qué cambia cada ajuste" : "What each setting changes"}</span>
-              </div>
-
-              <div className="mt-5 space-y-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "Impuestos" : "Tax reserve"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Subir este porcentaje reduce la ganancia neta estimada para que tu pago real sea más conservador."
-                      : "Raising this percentage lowers estimated net earnings so your real-pay view stays more conservative."}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "MPG y gasolina" : "MPG and gas"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Estos valores controlan cuánto descuenta WIWI por manejo en cada turno."
-                      : "These values control how much WIWI subtracts for driving on every shift."}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "Meta semanal" : "Weekly goal"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Tu panel la usa para mostrar progreso, restante y ritmo semanal."
-                      : "Your dashboard uses it to show progress, remaining target, and weekly pace."}
-                  </p>
-                </div>
-              </div>
-            </Panel>
+            </Panel>{" "}
             {showProSurface ? (
               <Panel className="relative overflow-hidden border-sky-500/20">
-
                 <div className="relative">
                   <div className="flex items-center gap-2 text-sm text-slate-400">
                     <Crown className="h-4 w-4 text-sky-400" />
@@ -676,9 +594,7 @@ export default function SettingsPage() {
                         key={feature.label}
                         className="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3"
                       >
-                        <p className="text-sm font-semibold text-white">
-                          {feature.label}
-                        </p>
+                        <p className="text-sm font-semibold text-white">{feature.label}</p>
                         <p className="mt-1 text-xs leading-5 text-slate-500">
                           {feature.description}
                         </p>
@@ -696,38 +612,8 @@ export default function SettingsPage() {
                 </div>
               </Panel>
             ) : null}
-
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <LogOut className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Cuenta" : "Account"}</span>
-              </div>
-
-              <p className="mt-4 text-sm leading-6 text-slate-400">
-                {isSpanish
-                  ? "Cierra sesión desde aquí cuando uses WIWI en un teléfono compartido."
-                  : "Sign out here when you are using WIWI on a shared phone."}
-              </p>
-
-              <button
-                type="button"
-                onClick={handleSignOut}
-                disabled={isSaving || isSigningOut || isDeletingAccount}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-950 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-500/40 hover:text-white disabled:opacity-60"
-              >
-                <LogOut className="h-4 w-4" />
-                <span>
-                  {isSigningOut
-                    ? isSpanish
-                      ? "Saliendo..."
-                      : "Signing out..."
-                    : isSpanish
-                      ? "Cerrar sesión"
-                      : "Sign out"}
-                </span>
-              </button>
-            </Panel>
-
+          </div>
+          <div>
             <Panel>
               <div className="flex items-center gap-2 text-sm text-slate-400">
                 <ShieldCheck className="h-4 w-4 text-sky-400" />
@@ -764,7 +650,6 @@ export default function SettingsPage() {
                 </Link>
               </div>
             </Panel>
-
             <Panel className="border-orange-500/25 bg-orange-950/10">
               <div className="flex items-center gap-2 text-sm text-orange-200">
                 <AlertTriangle className="h-4 w-4" />
@@ -830,14 +715,129 @@ export default function SettingsPage() {
                       ? "Borrando..."
                       : "Deleting..."
                     : isSpanish
-                      ? "Borrar mi cuenta"
-                      : "Delete my account"}
+                    ? "Borrar mi cuenta"
+                    : "Delete my account"}
                 </span>
               </button>
+              {message && <MessageBanner className="mt-4">{message}</MessageBanner>}
             </Panel>
           </div>
         </div>
+        <div className="settings-grid" hidden={section !== "help"}>
+          <div>
+            {" "}
+            <Panel className="relative overflow-hidden border-sky-500/20">
+              <div className="relative">
+                <div className="flex items-center gap-2 text-sm text-slate-400">
+                  <BookOpen className="h-4 w-4 text-sky-400" />
+                  <span>{isSpanish ? "Ayuda y tutorial" : "Help and tutorial"}</span>
+                </div>
 
+                <h2 className="mt-4 text-xl font-black tracking-tight text-white">
+                  {isSpanish ? "¿Necesitas una guía rápida?" : "Need a quick refresher?"}
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-slate-400">
+                  {isSpanish
+                    ? "Repite el recorrido completo de WIWI en cualquier momento. Tu información y tus turnos no cambiarán."
+                    : "Replay the complete WIWI walkthrough anytime. Your settings and saved shifts will not change."}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={openTutorial}
+                  disabled={isSaving || isSigningOut || isDeletingAccount}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  <span>
+                    {isSpanish ? "Repetir tutorial de WIWI" : "Replay WIWI tutorial"}
+                  </span>
+                </button>
+
+                <div className="mt-7 border-t border-slate-800 pt-6">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <CircleHelp className="h-4 w-4 text-sky-400" />
+                    <span>{isSpanish ? "Respuestas rápidas" : "Quick answers"}</span>
+                  </div>
+
+                  <div className="mt-4 space-y-2">
+                    {faqItems.map((item) => (
+                      <details
+                        key={item.question}
+                        className="group rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3 open:border-sky-500/25"
+                      >
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-3 text-sm font-semibold leading-6 text-slate-200 marker:hidden">
+                          <span>{item.question}</span>
+                          <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180 group-open:text-sky-300" />
+                        </summary>
+                        <p className="mt-3 border-t border-slate-800 pt-3 text-sm leading-6 text-slate-400">
+                          {item.answer}
+                        </p>
+                      </details>
+                    ))}
+                  </div>
+
+                  <Link
+                    href="/support"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition hover:text-sky-200"
+                  >
+                    <LifeBuoy className="h-4 w-4" />
+                    <span>
+                      {isSpanish ? "Más ayuda y soporte" : "More help and support"}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </Panel>
+          </div>
+          <div>
+            {" "}
+            <Panel>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
+                <Target className="h-4 w-4 text-sky-400" />
+                <span>
+                  {isSpanish ? "Qué cambia cada ajuste" : "What each setting changes"}
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                  <p className="text-sm font-medium text-white">
+                    {isSpanish ? "Impuestos" : "Tax reserve"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                    {isSpanish
+                      ? "Subir este porcentaje reduce la ganancia neta estimada para que tu pago real sea más conservador."
+                      : "Raising this percentage lowers estimated net earnings so your real-pay view stays more conservative."}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                  <p className="text-sm font-medium text-white">
+                    {isSpanish ? "MPG y gasolina" : "MPG and gas"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                    {isSpanish
+                      ? "Estos valores controlan cuánto descuenta WIWI por manejo en cada turno."
+                      : "These values control how much WIWI subtracts for driving on every shift."}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                  <p className="text-sm font-medium text-white">
+                    {isSpanish ? "Meta semanal" : "Weekly goal"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                    {isSpanish
+                      ? "Tu panel la usa para mostrar progreso, restante y ritmo semanal."
+                      : "Your dashboard uses it to show progress, remaining target, and weekly pace."}
+                  </p>
+                </div>
+              </div>
+            </Panel>
+          </div>
+        </div>
       </WiwiShell>
     </AuthGuard>
   );

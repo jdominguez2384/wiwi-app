@@ -238,7 +238,7 @@ export default function TermsPage() {
         title={
           <>
             {copy.title}{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <span className="text-sky-400">
               {copy.titleAccent}
             </span>
             .
@@ -274,7 +274,7 @@ export default function TermsPage() {
         </div>
       </PageHero>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="policy">
         {copy.sections.map((section) => (
           <Panel key={section.title}>
             <h2 className="text-2xl font-black tracking-tight text-white">

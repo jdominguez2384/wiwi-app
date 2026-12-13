@@ -51,6 +51,7 @@ export function MessageBanner({
 }) {
   return (
     <div
+      role="status"
       className={cx(
         "rounded-2xl border border-sky-500/20 bg-sky-500/10 px-5 py-4 text-sm text-sky-100",
         className
@@ -100,7 +101,7 @@ export function PageHero({
         </div>
 
         {actions ? (
-          <div className="flex flex-wrap gap-2">{actions}</div>
+          <div className="hero-actions flex flex-wrap gap-2">{actions}</div>
         ) : null}
       </div>
 

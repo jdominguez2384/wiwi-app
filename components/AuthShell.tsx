@@ -2,18 +2,10 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import {
-  ArrowRight,
-  Globe,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  Wallet,
-} from "lucide-react";
-import type { Language } from "../lib/translations";
-import { cx } from "../lib/ui";
+import { ArrowRight } from "lucide-react";
+import { NightDrive } from "./NightDrive";
 import { WiwiMark } from "./WiwiMark";
-
+import type { Language } from "../lib/translations";
 type AuthShellProps = {
   language: Language;
   setLanguage: (lang: Language) => void;
@@ -48,195 +40,37 @@ export function AuthShell({
   const isSpanish = language === "es";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#101211] text-white">
-
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] sm:px-6 lg:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/70 bg-slate-950/65 px-4 py-4 backdrop-blur-xl sm:gap-4 sm:px-6">
-          <Link href="/" aria-label="WIWI" className="flex items-center gap-3">
-            <WiwiMark className="street-mark" />
-          </Link>
-
-          <div className="flex flex-wrap items-center justify-end gap-2 max-sm:w-full max-sm:justify-start">
-            <div className="hidden items-center gap-2 rounded-full border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-400 sm:inline-flex">
-              <Globe className="h-3.5 w-3.5" />
-              <span>{isSpanish ? "Idioma" : "Language"}</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setLanguage("en")}
-              disabled={disabled}
-              className={cx(
-                "rounded-xl border px-4 py-2 text-sm transition disabled:opacity-60",
-                language === "en"
-                  ? "border-sky-400 bg-sky-500 text-black"
-                  : "border-slate-700 bg-slate-950 text-white hover:border-sky-500/40"
-              )}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLanguage("es")}
-              disabled={disabled}
-              className={cx(
-                "rounded-xl border px-4 py-2 text-sm transition disabled:opacity-60",
-                language === "es"
-                  ? "border-sky-400 bg-sky-500 text-black"
-                  : "border-slate-700 bg-slate-950 text-white hover:border-sky-500/40"
-              )}
-            >
-              ES
-            </button>
-          </div>
-        </header>
-
-        <div className="grid flex-1 gap-6 py-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:items-center lg:py-8">
-          <section className="order-2 flex flex-col justify-center lg:order-1 lg:pr-6">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-4 py-2">
-              <Sparkles className="h-4 w-4 text-sky-300" />
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-300">
-                {sideEyebrow ||
-                  (isSpanish ? "Pago real, claro" : "Clear real pay")}
-              </span>
-            </div>
-
-            <h1 className="mt-6 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {sideTitle ||
-                (isSpanish ? (
-                  <>
-                    Mira si tu turno{" "}
-                    <span className="text-sky-400">
-                      valió la pena
-                    </span>
-                    .
-                  </>
-                ) : (
-                  <>
-                    See whether the shift{" "}
-                    <span className="text-sky-400">
-                      was worth it
-                    </span>
-                    .
-                  </>
-                ))}
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-              {sideDescription ||
-                (isSpanish
-                  ? "WIWI convierte millas, gasolina, impuestos y tiempo en una sola respuesta clara para que tomes mejores decisiones antes de tu próximo turno."
-                  : "WIWI turns miles, fuel, taxes, and time into one clear answer so you can make better decisions before your next shift.")}
-            </p>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-950/70 p-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
-                  <Wallet className="h-5 w-5" />
-                </div>
-                <p className="mt-4 text-sm text-slate-400">
-                  {isSpanish ? "Pago real por hora" : "Real hourly pay"}
-                </p>
-                <p className="mt-2 text-2xl font-black tracking-tight text-white">
-                  $23.40
-                </p>
-                <p className="mt-2 text-sm text-slate-500">
-                  {isSpanish
-                    ? "Después de gasolina e impuestos."
-                    : "After fuel and taxes."}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-950/70 p-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-500/10 text-sky-300">
-                  <TrendingUp className="h-5 w-5" />
-                </div>
-                <p className="mt-4 text-sm text-slate-400">
-                  {isSpanish ? "Meta semanal" : "Weekly target"}
-                </p>
-                <p className="mt-2 text-2xl font-black tracking-tight text-white">
-                  86%
-                </p>
-                <p className="mt-2 text-sm text-slate-500">
-                  {isSpanish
-                    ? "Progreso visible en cada turno."
-                    : "Visible progress on every shift."}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-800/80 bg-slate-950/70 p-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/10 text-purple-300">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <p className="mt-4 text-sm text-slate-400">
-                  {isSpanish ? "Listo para manejar" : "Built for drivers"}
-                </p>
-                <p className="mt-2 text-2xl font-black tracking-tight text-white">
-                  10+
-                </p>
-                <p className="mt-2 text-sm text-slate-500">
-                  {isSpanish
-                    ? "Apps compatibles desde el inicio."
-                    : "Gig apps supported from day one."}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-2xl border border-slate-800/80 bg-slate-950/60 p-6 backdrop-blur-sm">
-              <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500">
-                {isSpanish ? "Por qué WIWI" : "Why WIWI"}
-              </p>
-
-              <div className="mt-4 space-y-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-4 text-sm text-slate-300">
-                  {isSpanish
-                    ? "Sigue DoorDash, Uber, Lyft, Instacart y más desde una sola app."
-                    : "Track DoorDash, Uber, Lyft, Instacart, and more from one place."}
-                </div>
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-4 text-sm text-slate-300">
-                  {isSpanish
-                    ? "Guarda tus supuestos de gasolina, MPG e impuestos para cálculos consistentes."
-                    : "Save your gas, MPG, and tax assumptions for consistent calculations."}
-                </div>
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-4 text-sm text-slate-300">
-                  {isSpanish
-                    ? "Mantén una vista clara de tus mejores turnos y tu meta semanal."
-                    : "Keep a clear view of your best shifts and weekly goal."}
-                </div>
-              </div>
-
-              {sideActionHref && sideActionLabel ? (
-                <Link
-                  href={sideActionHref}
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition hover:text-sky-200"
-                >
-                  <span>{sideActionLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : null}
-            </div>
-          </section>
-
-          <section className="order-1 lg:order-2">
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-950/75 p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-4 py-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-300">
-                  {eyebrow}
-                </span>
-              </div>
-
-              <h2 className="mt-6 text-3xl font-black tracking-tight text-white sm:text-4xl">
-                {title}
-              </h2>
-
-              <p className="mt-4 text-base leading-7 text-slate-300">{description}</p>
-
-              <div className="mt-8">{children}</div>
-
-              {footer ? <div className="mt-8 text-sm text-slate-400">{footer}</div> : null}
-            </div>
-          </section>
-        </div>
+    <main className="street access">
+      <header>
+        <Link href="/" className="brand" aria-label="WIWI">
+          <WiwiMark className="street-mark" />
+          <span>Was It Worth It?</span>
+        </Link>
+        <nav>
+          <button disabled={disabled} onClick={() => setLanguage(isSpanish ? "en" : "es")}>
+            {isSpanish ? "English" : "Español"}
+          </button>
+        </nav>
+      </header>
+      <div className="access-grid">
+        <aside>
+          <div className="stamp">{sideEyebrow || "WIWI"}</div>
+          <h2>{sideTitle || (isSpanish ? "¿Valió la pena?" : "Was it worth it?")}</h2>
+          {sideDescription && <p className="lead">{sideDescription}</p>}
+          {sideActionHref && sideActionLabel && (
+            <Link href={sideActionHref}>
+              {sideActionLabel} <ArrowRight size={18} />
+            </Link>
+          )}
+          <NightDrive />
+        </aside>
+        <section>
+          <div className="stamp">{eyebrow}</div>
+          <h1>{title}</h1>
+          <p className="intro">{description}</p>
+          {children}
+          {footer && <div className="account-links">{footer}</div>}
+        </section>
       </div>
     </main>
   );

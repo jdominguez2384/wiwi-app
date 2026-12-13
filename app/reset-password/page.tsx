@@ -180,25 +180,7 @@ export default function ResetPasswordPage() {
       setLanguage={setLanguage}
       disabled={isUpdating}
       eyebrow={isSpanish ? "Nueva contraseña" : "New password"}
-      title={
-        isSpanish ? (
-          <>
-            Protege tu cuenta y vuelve a ver si{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              valió la pena
-            </span>
-            .
-          </>
-        ) : (
-          <>
-            Protect your account and get back to seeing if it{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-              was worth it
-            </span>
-            .
-          </>
-        )
-      }
+      title={isSpanish?"Elige una contraseña":"Choose a new password"}
       description={
         isSpanish
           ? "Elige una contraseña nueva para volver a entrar a tu panel de WIWI."
@@ -209,17 +191,17 @@ export default function ResetPasswordPage() {
         isSpanish ? (
           <>
             Vuelve rápido a tus{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               métricas reales
-            </span>
+            </em>
             .
           </>
         ) : (
           <>
             Get back quickly to your{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+            <em>
               real earnings view
-            </span>
+            </em>
             .
           </>
         )
