@@ -48,23 +48,12 @@ export function AuthShell({
   const isSpanish = language === "es";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#020617] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(14,165,233,0.2),transparent_42%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(59,130,246,0.14),transparent_30%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(14,165,233,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,0.03)_1px,transparent_1px)] bg-[size:5rem_5rem] opacity-60 [mask-image:radial-gradient(circle_at_top,#000_30%,transparent_80%)]" />
+    <main className="relative min-h-screen overflow-hidden bg-[#101211] text-white">
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] sm:px-6 lg:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] border border-slate-800/70 bg-slate-950/65 px-4 py-4 backdrop-blur-xl sm:gap-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-lg shadow-sky-500/20">
-              <WiwiMark className="h-7 w-7 text-white" />
-            </div>
-            <div className="leading-tight">
-              <p className="text-2xl font-black tracking-tight text-white">WIWI</p>
-              <p className="text-xs text-slate-400">
-                {isSpanish ? "¿Valió la pena?" : "Was It Worth It?"}
-              </p>
-            </div>
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/70 bg-slate-950/65 px-4 py-4 backdrop-blur-xl sm:gap-4 sm:px-6">
+          <Link href="/" aria-label="WIWI" className="flex items-center gap-3">
+            <WiwiMark className="street-mark" />
           </Link>
 
           <div className="flex flex-wrap items-center justify-end gap-2 max-sm:w-full max-sm:justify-start">
@@ -117,7 +106,7 @@ export function AuthShell({
                 (isSpanish ? (
                   <>
                     Mira si tu turno{" "}
-                    <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+                    <span className="text-sky-400">
                       valió la pena
                     </span>
                     .
@@ -125,7 +114,7 @@ export function AuthShell({
                 ) : (
                   <>
                     See whether the shift{" "}
-                    <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
+                    <span className="text-sky-400">
                       was worth it
                     </span>
                     .
@@ -141,7 +130,7 @@ export function AuthShell({
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-[26px] border border-slate-800/80 bg-slate-950/70 p-5 shadow-[0_24px_80px_rgba(2,6,23,0.35)] backdrop-blur-sm">
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-950/70 p-5">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
                   <Wallet className="h-5 w-5" />
                 </div>
@@ -158,7 +147,7 @@ export function AuthShell({
                 </p>
               </div>
 
-              <div className="rounded-[26px] border border-slate-800/80 bg-slate-950/70 p-5 shadow-[0_24px_80px_rgba(2,6,23,0.35)] backdrop-blur-sm">
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-950/70 p-5">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-500/10 text-sky-300">
                   <TrendingUp className="h-5 w-5" />
                 </div>
@@ -175,7 +164,7 @@ export function AuthShell({
                 </p>
               </div>
 
-              <div className="rounded-[26px] border border-slate-800/80 bg-slate-950/70 p-5 shadow-[0_24px_80px_rgba(2,6,23,0.35)] backdrop-blur-sm">
+              <div className="rounded-2xl border border-slate-800/80 bg-slate-950/70 p-5">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/10 text-purple-300">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
@@ -193,7 +182,7 @@ export function AuthShell({
               </div>
             </div>
 
-            <div className="mt-8 rounded-[28px] border border-slate-800/80 bg-slate-950/60 p-6 backdrop-blur-sm">
+            <div className="mt-8 rounded-2xl border border-slate-800/80 bg-slate-950/60 p-6 backdrop-blur-sm">
               <p className="text-sm font-medium uppercase tracking-[0.24em] text-slate-500">
                 {isSpanish ? "Por qué WIWI" : "Why WIWI"}
               </p>
@@ -229,7 +218,7 @@ export function AuthShell({
           </section>
 
           <section className="order-1 lg:order-2">
-            <div className="rounded-[32px] border border-slate-800/80 bg-slate-950/75 p-6 shadow-[0_32px_120px_rgba(2,6,23,0.5)] backdrop-blur-sm sm:p-8">
+            <div className="rounded-2xl border border-slate-800/80 bg-slate-950/75 p-6 sm:p-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-4 py-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-300">
                   {eyebrow}

@@ -13,10 +13,9 @@ import {
   Receipt,
   Route,
   Settings2,
-  Sparkles,
+  Check,
   StickyNote,
   Tags,
-  TrendingUp,
 } from "lucide-react";
 import { WiwiShell } from "../../components/WiwiShell";
 import {
@@ -40,7 +39,7 @@ import {
   getPositiveNumber,
   isNonNegativeDecimalInput,
 } from "../../lib/shiftForm";
-import { cx, formatMoney } from "../../lib/ui";
+import { formatMoney } from "../../lib/ui";
 import {
   getCalculationSnapshot,
   mapShiftRow,
@@ -187,12 +186,6 @@ export default function AddShiftPage() {
     }
   }
 
-  const summaryTone =
-    realHourlyRate >= 20
-      ? "text-emerald-300"
-      : realHourlyRate >= 10
-        ? "text-sky-300"
-        : "text-orange-300";
 
   return (
     <AuthGuard>
@@ -205,38 +198,8 @@ export default function AddShiftPage() {
         mobileNavigation={<WiwiMobileTabs language={language} />}
       >
         <PageHero
-          eyebrowContent={
-            <>
-              <Sparkles className="h-4 w-4 text-sky-300" />
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-300">
-                {isSpanish ? "Agregar turno" : "Add shift"}
-              </span>
-            </>
-          }
-          title={
-            isSpanish ? (
-              <>
-                Registra tu turno y mira si{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  valió la pena
-                </span>
-                .
-              </>
-            ) : (
-              <>
-                Log the shift and see if it{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  was worth it
-                </span>
-                .
-              </>
-            )
-          }
-          description={
-            isSpanish
-              ? "Ingresa tus números y WIWI calculará tu ganancia neta real usando tu gasolina, MPG e impuestos actuales."
-              : "Enter your numbers and WIWI will calculate your real take-home earnings using your current gas price, MPG, and tax settings."
-          }
+          title={isSpanish ? "Agregar turno" : "Add shift"}
+          description={isSpanish ? "Se aplican tus ajustes de gasolina e impuestos." : "Your fuel and tax settings apply automatically."}
           actions={
             <>
               <Link
@@ -260,18 +223,14 @@ export default function AddShiftPage() {
 
         {message ? <MessageBanner className="mt-6">{message}</MessageBanner> : null}
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.95fr)]">
-          <Panel>
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <Calendar className="h-4 w-4 text-sky-400" />
-              <span>{isSpanish ? "Detalles del turno" : "Shift details"}</span>
-            </div>
+        <div className="entry">
+          <Panel className="entry-sheet">
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-date"
-                  icon={<Calendar className="h-4 w-4 text-sky-300" />}
+                  icon={<Calendar className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Fecha" : "Date"}
                 </InputLabel>
@@ -288,7 +247,7 @@ export default function AddShiftPage() {
               <div className="min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-app"
-                  icon={<Route className="h-4 w-4 text-emerald-300" />}
+                  icon={<Route className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "App usada" : "App used"}
                 </InputLabel>
@@ -315,7 +274,7 @@ export default function AddShiftPage() {
               <div className="mt-6 min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-cost-profile"
-                  icon={<Car className="h-4 w-4 text-sky-300" />}
+                  icon={<Car className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Perfil de costos" : "Cost profile"}
                 </InputLabel>
@@ -338,11 +297,11 @@ export default function AddShiftPage() {
               </div>
             ) : null}
 
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-gross-earnings"
-                  icon={<DollarSign className="h-4 w-4 text-emerald-300" />}
+                  icon={<DollarSign className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Ganancias brutas" : "Gross earnings"}
                 </InputLabel>
@@ -363,7 +322,7 @@ export default function AddShiftPage() {
               <div className="min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-hours-worked"
-                  icon={<Clock3 className="h-4 w-4 text-purple-300" />}
+                  icon={<Clock3 className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Horas trabajadas" : "Hours worked"}
                 </InputLabel>
@@ -389,7 +348,7 @@ export default function AddShiftPage() {
               <div className="min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-miles-driven"
-                  icon={<Fuel className="h-4 w-4 text-orange-300" />}
+                  icon={<Fuel className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Millas recorridas" : "Miles driven"}
                 </InputLabel>
@@ -410,7 +369,7 @@ export default function AddShiftPage() {
               <div className="min-w-0 space-y-2">
                 <InputLabel
                   htmlFor="shift-other-expenses"
-                  icon={<Receipt className="h-4 w-4 text-rose-300" />}
+                  icon={<Receipt className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Otros gastos" : "Other expenses"}
                 </InputLabel>
@@ -437,11 +396,11 @@ export default function AddShiftPage() {
             </div>
 
             {isPro ? (
-              <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="min-w-0 space-y-2">
                   <InputLabel
                     htmlFor="shift-notes"
-                    icon={<StickyNote className="h-4 w-4 text-sky-300" />}
+                    icon={<StickyNote className="h-4 w-4 text-slate-400" />}
                   >
                     {isSpanish ? "Notas Pro" : "Pro notes"}
                   </InputLabel>
@@ -463,7 +422,7 @@ export default function AddShiftPage() {
                 <div className="min-w-0 space-y-2">
                   <InputLabel
                     htmlFor="shift-tags"
-                    icon={<Tags className="h-4 w-4 text-emerald-300" />}
+                    icon={<Tags className="h-4 w-4 text-slate-400" />}
                   >
                     {isSpanish ? "Etiquetas Pro" : "Pro tags"}
                   </InputLabel>
@@ -485,55 +444,35 @@ export default function AddShiftPage() {
               </div>
             ) : null}
 
-            <div className="mt-8 rounded-3xl border border-slate-800 bg-slate-900/70 p-5">
-              <p className="text-sm font-medium text-slate-300">
-                {isSpanish
-                  ? "WIWI usará estos ajustes para calcular el turno"
-                  : "WIWI will use these settings to estimate the shift"}
-              </p>
-
-              {selectedProfile ? (
-                <p className="mt-2 text-sm font-semibold text-sky-300">
-                  {selectedProfile.name}
-                </p>
-              ) : null}
-
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                    {isSpanish ? "Impuestos" : "Tax rate"}
-                  </p>
-                  <p className="mt-2 text-lg font-bold text-white">
-                    {(calculationSettings.taxRate * 100).toFixed(0)}%
-                  </p>
+            <div className="slip">
+                <div aria-live="polite">
+                  <span className="stamp">{isSpanish ? "Pago neto por hora" : "Real hourly pay"}</span>
+                  <strong>{hoursAmount > 0 && grossEarnings !== "" ? formatMoney(realHourlyRate) : "—"}{hoursAmount > 0 && grossEarnings !== "" && <small>/h</small>}</strong>
                 </div>
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                    MPG
-                  </p>
-                  <p className="mt-2 text-lg font-bold text-white">
-                    {calculationSettings.mpg.toFixed(1)}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                    {isSpanish ? "Gasolina" : "Gas price"}
-                  </p>
-                  <p className="mt-2 text-lg font-bold text-white">
-                    {formatMoney(calculationSettings.gasPrice)}
-                  </p>
-                </div>
+                <dl>
+                  {([
+                    [isSpanish ? "Bruto" : "Gross pay",grossAmount],
+                    [isSpanish ? "Gasolina" : "Fuel",-fuelCost],
+                    [isSpanish ? "Reserva fiscal" : "Tax set-aside",-taxSetAside],
+                    [isSpanish ? "Otros gastos" : "Other expenses",-otherExpensesAmount],
+                    [isSpanish ? "Neto estimado" : "Estimated net",netEarnings],
+                  ] as const).map(([label,amount])=><div key={label}><dt>{label}</dt><dd>{formatMoney(amount)}</dd></div>)}
+                </dl>
+                <details>
+                  <summary>{isSpanish ? "Cómo se calcula" : "How this is calculated"}</summary>
+                  <p>{selectedProfile ? selectedProfile.name + " · " : ""}{calculationSettings.mpg} mpg · {formatMoney(calculationSettings.gasPrice)}/gal</p>
+                  <p>{isSpanish ? "Reserva sobre el bruto" : "Set aside from gross"} · {Number((calculationSettings.taxRate * 100).toFixed(2))}%</p>
+                </details>
               </div>
-            </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 disabled:opacity-60"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-sky-400 disabled:opacity-60"
               >
-                <Sparkles className="h-4 w-4" />
+                <Check className="h-4 w-4" />
                 <span>
                   {isSaving
                     ? isSpanish
@@ -554,107 +493,7 @@ export default function AddShiftPage() {
             </div>
           </Panel>
 
-          <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <TrendingUp className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Resumen estimado" : "Estimated summary"}</span>
-              </div>
-
-              <div className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/70 p-5">
-                <p className="text-sm text-slate-400">
-                  {isSpanish ? "Pago real por hora" : "Real hourly pay"}
-                </p>
-                <p className={cx("mt-2 text-4xl font-black tracking-tight", summaryTone)}>
-                  {formatMoney(realHourlyRate)}
-                </p>
-                <p className="mt-2 text-sm text-slate-400">
-                  {hoursAmount > 0
-                    ? isSpanish
-                      ? "Basado en las horas y costos que acabas de ingresar."
-                      : "Based on the hours and costs you just entered."
-                    : isSpanish
-                      ? "Agrega horas trabajadas para ver tu tarifa real."
-                      : "Add hours worked to see your real rate."}
-                </p>
-              </div>
-
-              <div className="mt-5 space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Ganancias brutas" : "Gross earnings"}
-                  </span>
-                  <span className="font-semibold text-white">
-                    {formatMoney(grossAmount)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Otros gastos" : "Other expenses"}
-                  </span>
-                  <span className="font-semibold text-orange-300">
-                    -{formatMoney(otherExpensesAmount).replace("-", "")}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Gasolina estimada" : "Estimated fuel"}
-                  </span>
-                  <span className="font-semibold text-orange-300">
-                    -{formatMoney(fuelCost).replace("-", "")}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Impuestos apartados" : "Tax set-aside"}
-                  </span>
-                  <span className="font-semibold text-orange-300">
-                    -{formatMoney(taxSetAside).replace("-", "")}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Ganancia neta" : "Estimated net"}
-                  </span>
-                  <span className="font-semibold text-emerald-300">
-                    {formatMoney(netEarnings)}
-                  </span>
-                </div>
-              </div>
-            </Panel>
-
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <Settings2 className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Cómo calcula WIWI" : "How WIWI calculates"}</span>
-              </div>
-
-              <div className="mt-5 space-y-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "Costo de gasolina" : "Fuel cost"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Millas recorridas divididas entre tu MPG, multiplicado por tu precio actual de gasolina."
-                      : "Miles driven divided by your MPG, multiplied by your current gas price."}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "Impuestos apartados" : "Tax set-aside"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Un porcentaje de tus ganancias brutas usando la tasa configurada en ajustes."
-                      : "A percentage of your gross earnings using the rate you set in settings."}
-                  </p>
-                </div>
-              </div>
-            </Panel>
           </div>
-        </div>
       </WiwiShell>
     </AuthGuard>
   );

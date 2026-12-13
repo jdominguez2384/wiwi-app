@@ -13,7 +13,7 @@ export function Panel({
   return (
     <section
       className={cx(
-        "rounded-[28px] border border-slate-800/80 bg-slate-950/70 p-6 shadow-[0_24px_80px_rgba(2,6,23,0.45)] backdrop-blur-sm",
+        "rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-7",
         className
       )}
     >
@@ -79,33 +79,32 @@ export function PageHero({
   decoration?: ReactNode;
 }) {
   return (
-    <Panel className={cx("relative overflow-hidden", className)}>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.14),transparent_45%)]" />
+    <header className={cx("page-head", className)}>
       {decoration}
 
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           {eyebrowContent ? (
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/20 bg-sky-500/10 px-4 py-2">
+            <div className="inline-flex items-center gap-2 text-sky-300">
               {eyebrowContent}
             </div>
           ) : null}
 
-          <h1 className="mt-6 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             {title}
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
             {description}
           </p>
         </div>
 
         {actions ? (
-          <div className="flex flex-col gap-3 sm:flex-row">{actions}</div>
+          <div className="flex flex-wrap gap-2">{actions}</div>
         ) : null}
       </div>
 
       {children ? <div className="relative mt-8">{children}</div> : null}
-    </Panel>
+    </header>
   );
 }

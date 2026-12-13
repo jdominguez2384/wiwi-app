@@ -29,24 +29,12 @@ export function WiwiShell({
   const isSpanish = language === "es";
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#020617] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(14,165,233,0.18),transparent_42%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_18%,rgba(59,130,246,0.12),transparent_30%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(14,165,233,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(14,165,233,0.03)_1px,transparent_1px)] bg-[size:5rem_5rem] opacity-60 [mask-image:radial-gradient(circle_at_top,#000_30%,transparent_80%)]" />
-
+    <main className="cab min-h-screen text-white">
       <div className="relative z-10">
         <nav className="sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 lg:px-8">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-sky-600 shadow-lg shadow-sky-500/20">
-                <WiwiMark className="h-7 w-7 text-white" />
-              </div>
-              <div className="leading-tight">
-                <p className="text-2xl font-black tracking-tight text-white">WIWI</p>
-                <p className="text-xs text-slate-400">
-                  {isSpanish ? "¿Valió la pena?" : "Was It Worth It?"}
-                </p>
-              </div>
+            <Link href="/" aria-label="WIWI" className="flex items-center gap-3">
+              <WiwiMark className="street-mark" />
             </Link>
 
             <div className="flex min-w-0 items-center justify-end gap-2">
@@ -95,7 +83,7 @@ export function WiwiShell({
 
         <div
           className={cx(
-            "mx-auto max-w-7xl px-4 py-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 md:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:px-8",
+            "mx-auto max-w-7xl px-4 py-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 lg:pb-[calc(2rem+env(safe-area-inset-bottom))] lg:px-8",
             contentClassName
           )}
         >

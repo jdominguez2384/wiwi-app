@@ -66,20 +66,20 @@ export function WiwiAppNav({
 
   return (
     <>
-      <div className="hidden items-center gap-2 md:flex">
+      <div className="hidden items-center gap-2 lg:flex">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = isActivePath(pathname, item.href);
 
           return (
             <Link
-              key={item.href}
+              key={item.href} aria-current={isActive ? "page" : undefined}
               href={item.href}
               className={cx(
-                "inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition",
+                "inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition",
                 isActive
-                  ? "border-sky-400 bg-sky-500 text-black"
-                  : "border-slate-700 bg-slate-950 text-slate-200 hover:border-sky-500/40 hover:text-white"
+                  ? "border-transparent bg-slate-800 text-sky-300"
+                  : "border-transparent text-slate-300 hover:border-sky-500/40 hover:text-white"
               )}
             >
               <Icon className="h-4 w-4" />
@@ -93,7 +93,7 @@ export function WiwiAppNav({
         type="button"
         onClick={handleSignOut}
         disabled={disabled}
-        className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 transition hover:border-sky-500/40 hover:text-white disabled:opacity-60 md:inline-flex"
+        className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 transition hover:border-sky-500/40 hover:text-white disabled:opacity-60 lg:inline-flex"
       >
         <LogOut className="h-4 w-4" />
         <span>{isSpanish ? "Salir" : "Sign out"}</span>
@@ -106,7 +106,7 @@ export function WiwiMobileTabs({ language }: { language: Language }) {
   const pathname = usePathname();
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-800/80 bg-slate-950/95 px-2 pb-[calc(0.45rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-18px_60px_rgba(2,6,23,0.65)] backdrop-blur-xl md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-slate-800/80 bg-slate-950/95 px-2 pb-[calc(0.45rem+env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -115,15 +115,15 @@ export function WiwiMobileTabs({ language }: { language: Language }) {
 
             return (
               <Link
-                key={item.href}
+                key={item.href} aria-current={isActive ? "page" : undefined}
                 href={item.href}
                 className={cx(
                   "flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-[0.68rem] font-medium transition",
                   isAdd
-                    ? "bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20 hover:bg-sky-400"
+                    ? "bg-sky-500 text-slate-950 hover:bg-sky-400"
                     : isActive
                       ? "bg-slate-900 text-sky-200"
-                      : "text-slate-500 hover:text-slate-200"
+                      : "text-slate-400 hover:text-slate-200"
                 )}
               >
                 <Icon className={cx("h-5 w-5", isAdd ? "h-6 w-6" : "")} />

@@ -6,7 +6,6 @@ import {
   BarChart3,
   Calendar,
   Filter,
-  History,
   Pencil,
   Plus,
   Search,
@@ -154,43 +153,13 @@ export default function HistoryPage() {
         mobileNavigation={<WiwiMobileTabs language={language} />}
       >
         <PageHero
-          eyebrowContent={
-            <>
-              <History className="h-4 w-4 text-sky-300" />
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-300">
-                {isSpanish ? "Historial" : "History"}
-              </span>
-            </>
-          }
-          title={
-            isSpanish ? (
-              <>
-                Encuentra cualquier turno{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  sin ruido
-                </span>
-                .
-              </>
-            ) : (
-              <>
-                Find any shift{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  without the noise
-                </span>
-                .
-              </>
-            )
-          }
-          description={
-            isSpanish
-              ? "Este espacio guarda la lista completa para que el inicio se mantenga limpio. Filtra por mes o app cuando necesites volver a un turno viejo."
-              : "This screen holds the full list so Home can stay clean. Filter by month or app when you need to find an older shift."
-          }
+          title={isSpanish ? "Historial de turnos" : "Shift history"}
+          description={isSpanish ? "Filtra por mes o por app para encontrar un turno." : "Filter by month or app to find a shift."}
           actions={
             <>
               <Link
                 href="/add-shift"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-500 px-6 py-3 text-sm font-semibold text-black shadow-lg shadow-sky-500/20 transition hover:bg-sky-400"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-500 px-6 py-3 text-sm font-semibold text-black transition hover:bg-sky-400"
               >
                 <Plus className="h-4 w-4" />
                 <span>{isSpanish ? "Agregar turno" : "Add shift"}</span>
@@ -208,17 +177,10 @@ export default function HistoryPage() {
 
         {message ? <MessageBanner className="mt-6">{message}</MessageBanner> : null}
 
-        <Panel className="mt-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <Panel className="records">
+          <div>
             <div>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <Calendar className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Turnos guardados" : "Saved shifts"}</span>
-              </div>
-              <h2 className="mt-3 text-2xl font-black tracking-tight text-white">
-                {isSpanish ? "Historial de turnos" : "Shift history"}
-              </h2>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mb-4 text-sm text-slate-400">
                 {computedShifts.length === 0
                   ? isSpanish
                     ? "Agrega turnos para empezar a crear tu historial."
@@ -229,15 +191,15 @@ export default function HistoryPage() {
               </p>
             </div>
 
-            <div className="w-full lg:w-[42rem]">
-              <div className="grid gap-3 sm:grid-cols-2">
+            <div className="w-full">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-300">
+                  <label htmlFor="month" className="mb-2 block text-sm font-medium text-slate-300">
                     {isSpanish ? "Filtrar por mes" : "Filter by month"}
                   </label>
                   <div className="relative">
                     <select
-                      value={selectedMonth}
+                      id="month" value={selectedMonth}
                       onChange={(event) => setSelectedMonth(event.target.value)}
                       className="block w-full appearance-none rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-sm text-white outline-none transition focus:border-sky-500"
                     >
@@ -255,12 +217,12 @@ export default function HistoryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-300">
+                  <label htmlFor="app" className="mb-2 block text-sm font-medium text-slate-300">
                     {isSpanish ? "Filtrar por app" : "Filter by app"}
                   </label>
                   <div className="relative">
                     <select
-                      value={selectedApp}
+                      id="app" value={selectedApp}
                       onChange={(event) => setSelectedApp(event.target.value)}
                       className="block w-full appearance-none rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 pr-12 text-sm text-white outline-none transition focus:border-sky-500"
                     >
@@ -277,7 +239,7 @@ export default function HistoryPage() {
                   </div>
                 </div>
 
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2 lg:col-span-1">
                   <label
                     htmlFor="history-search"
                     className="mb-2 block text-sm font-medium text-slate-300"
@@ -342,54 +304,15 @@ export default function HistoryPage() {
               {filteredShifts.map((shift) => (
                 <div
                   key={shift.id}
-                  className="rounded-3xl border border-slate-800 bg-slate-950/80 p-5 transition hover:border-sky-500/30"
+                  className="record"
                 >
-                  <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-                    <div className="min-w-0 xl:w-56">
-                      <p className="truncate text-xl font-semibold text-white" title={shift.appName}>
-                        {shift.appName}
-                      </p>
-                      <p className="mt-2 text-sm text-slate-400">
-                        {formatDateLabel(shift.date, locale)}
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4 xl:flex-1">
-                      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                          {isSpanish ? "Bruto" : "Gross"}
-                        </p>
-                        <p className="mt-2 font-semibold text-white">
-                          {formatMoney(shift.grossEarnings)}
-                        </p>
-                      </div>
-                      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                          {isSpanish ? "Neto" : "Net"}
-                        </p>
-                        <p className="mt-2 font-semibold text-emerald-300">
-                          {formatMoney(shift.net)}
-                        </p>
-                      </div>
-                      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                          {isSpanish ? "Por hora" : "Hourly"}
-                        </p>
-                        <p className="mt-2 font-semibold text-sky-300">
-                          {formatMoney(shift.hourly)}
-                        </p>
-                      </div>
-                      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                        <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
-                          {isSpanish ? "Millas" : "Miles"}
-                        </p>
-                        <p className="mt-2 font-semibold text-white">
-                          {shift.milesDriven.toFixed(1)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 gap-2">
+                  <div className="record-line">
+                    <div><b>{shift.appName}</b><small>{formatDateLabel(shift.date,locale)}</small></div>
+                    <div>{formatMoney(shift.grossEarnings)}<small>{isSpanish ? "Bruto" : "Gross"}</small></div>
+                    <div>{shift.milesDriven.toFixed(1)} mi<small>{shift.hoursWorked.toFixed(1)} h</small></div>
+                    <div><b>{formatMoney(shift.net)}</b><small>{isSpanish ? "Neto" : "Net"}</small></div>
+                    <div className="text-sky-300"><b>{formatMoney(shift.hourly)}/h</b></div>
+                    <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/edit-shift?id=${encodeURIComponent(shift.id)}`}
                         className="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-sky-500/40 hover:text-white"

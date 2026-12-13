@@ -283,38 +283,8 @@ export default function SettingsPage() {
         mobileNavigation={<WiwiMobileTabs language={language} />}
       >
         <PageHero
-          eyebrowContent={
-            <>
-              <Sparkles className="h-4 w-4 text-sky-300" />
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-sky-300">
-                {isSpanish ? "Ajustes" : "Settings"}
-              </span>
-            </>
-          }
-          title={
-            isSpanish ? (
-              <>
-                Ajusta cómo WIWI calcula si{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  valió la pena
-                </span>
-                .
-              </>
-            ) : (
-              <>
-                Tune how WIWI decides if it{" "}
-                <span className="bg-gradient-to-r from-sky-400 to-blue-500 bg-clip-text text-transparent">
-                  was worth it
-                </span>
-                .
-              </>
-            )
-          }
-          description={
-            isSpanish
-              ? "Configura tus impuestos, MPG, gasolina y meta semanal para que cada turno refleje tu realidad."
-              : "Set your tax reserve, MPG, gas price, and weekly goal so every shift reflects your real-world numbers."
-          }
+          title={isSpanish ? "Ajustes" : "Settings"}
+          description={isSpanish ? "Ajusta tu meta semanal, los gastos de gasolina y la reserva fiscal." : "Set your weekly goal, fuel costs and tax reserve."}
           actions={
             <Link
               href="/dashboard"
@@ -328,54 +298,19 @@ export default function SettingsPage() {
 
         {message ? <MessageBanner className="mt-6">{message}</MessageBanner> : null}
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <Panel>
-            <p className="text-sm text-slate-400">
-              {isSpanish ? "Impuestos apartados" : "Tax set-aside"}
-            </p>
-            <p className="mt-3 text-3xl font-black tracking-tight text-white">
-              {previewTaxRate > 0 ? `${(previewTaxRate * 100).toFixed(0)}%` : "0%"}
-            </p>
-          </Panel>
-
-          <Panel>
-            <p className="text-sm text-slate-400">MPG</p>
-            <p className="mt-3 text-3xl font-black tracking-tight text-white">
-              {previewMpg.toFixed(1)}
-            </p>
-          </Panel>
-
-          <Panel>
-            <p className="text-sm text-slate-400">
-              {isSpanish ? "Gasolina" : "Gas price"}
-            </p>
-            <p className="mt-3 text-3xl font-black tracking-tight text-white">
-              {formatMoney(previewGasPrice)}
-            </p>
-          </Panel>
-
-          <Panel>
-            <p className="text-sm text-slate-400">
-              {isSpanish ? "Meta semanal" : "Weekly goal"}
-            </p>
-            <p className="mt-3 text-3xl font-black tracking-tight text-white">
-              {formatMoney(previewWeeklyGoal)}
-            </p>
-          </Panel>
-        </div>
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,0.95fr)]">
+        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(340px,1fr)]">
+          <div className="grid min-w-0 gap-5">
           <Panel>
             <div className="flex items-center gap-2 text-sm text-slate-400">
               <SettingsIcon className="h-4 w-4 text-sky-400" />
               <span>{isSpanish ? "Tus cálculos" : "Your calculations"}</span>
             </div>
 
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
               <div className="space-y-2">
                 <InputLabel
                   htmlFor="settings-tax-rate"
-                  icon={<Percent className="h-4 w-4 text-orange-300" />}
+                  icon={<Percent className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish
                     ? "¿Cuánto quieres apartar para impuestos?"
@@ -412,7 +347,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <InputLabel
                   htmlFor="settings-mpg"
-                  icon={<Fuel className="h-4 w-4 text-sky-300" />}
+                  icon={<Fuel className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Millas por galón" : "Vehicle MPG"}
                 </InputLabel>
@@ -437,7 +372,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <InputLabel
                   htmlFor="settings-gas-price"
-                  icon={<Fuel className="h-4 w-4 text-orange-300" />}
+                  icon={<Fuel className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Precio de gasolina" : "Gas price"}
                 </InputLabel>
@@ -464,7 +399,7 @@ export default function SettingsPage() {
               <div className="space-y-2">
                 <InputLabel
                   htmlFor="settings-weekly-goal"
-                  icon={<Target className="h-4 w-4 text-emerald-300" />}
+                  icon={<Target className="h-4 w-4 text-slate-400" />}
                 >
                   {isSpanish ? "Meta semanal" : "Weekly goal"}
                 </InputLabel>
@@ -494,7 +429,7 @@ export default function SettingsPage() {
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 disabled:opacity-60"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-sky-400 disabled:opacity-60"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>
@@ -516,8 +451,6 @@ export default function SettingsPage() {
               </Link>
             </div>
           </Panel>
-
-          <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <Panel>
               <div className="flex items-center gap-2 text-sm text-slate-400">
                 <Globe className="h-4 w-4 text-sky-400" />
@@ -559,55 +492,8 @@ export default function SettingsPage() {
                 </button>
               </div>
             </Panel>
-
-            {showProSurface ? (
-              <Panel className="relative overflow-hidden border-sky-500/20">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.16),transparent_45%)]" />
-                <div className="relative">
-                  <div className="flex items-center gap-2 text-sm text-slate-400">
-                    <Crown className="h-4 w-4 text-sky-400" />
-                    <span>{isSpanish ? "Plan" : "Plan"}</span>
-                  </div>
-
-                  <p className="mt-4 text-xs uppercase tracking-[0.24em] text-sky-300">
-                    {isSpanish ? "Estado actual" : "Current status"}
-                  </p>
-                  <h2 className="mt-3 text-3xl font-black tracking-tight text-white">
-                    {isLoadingPlan ? "..." : getPlanName(plan)}
-                  </h2>
-                  <p className="mt-3 text-sm leading-6 text-slate-400">
-                    {getPlanSummary(plan, language)}
-                  </p>
-
-                  <div className="mt-5 space-y-3">
-                    {proPreviewFeatures.map((feature) => (
-                      <div
-                        key={feature.label}
-                        className="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3"
-                      >
-                        <p className="text-sm font-semibold text-white">
-                          {feature.label}
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-slate-500">
-                          {feature.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Link
-                    href="/pro"
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black shadow-lg shadow-sky-500/20 transition hover:bg-sky-400"
-                  >
-                    <span>{isSpanish ? "Ver WIWI Pro" : "View WIWI Pro"}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </Panel>
-            ) : null}
-
             <Panel className="relative overflow-hidden border-sky-500/20">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.14),transparent_48%)]" />
+
               <div className="relative">
                 <div className="flex items-center gap-2 text-sm text-slate-400">
                   <BookOpen className="h-4 w-4 text-sky-400" />
@@ -627,7 +513,7 @@ export default function SettingsPage() {
                   type="button"
                   onClick={openTutorial}
                   disabled={isSaving || isSigningOut || isDeletingAccount}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400 disabled:opacity-60"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
                 >
                   <PlayCircle className="h-4 w-4" />
                   <span>
@@ -669,6 +555,147 @@ export default function SettingsPage() {
                 </div>
               </div>
             </Panel>
+        <div className="empty:hidden">
+          <CostProfileManager />
+        </div>
+          </div>
+          <div className="grid min-w-0 gap-5">
+            <Panel>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
+                <TrendingUp className="h-4 w-4 text-sky-400" />
+                <span>{isSpanish ? "Ejemplo rápido" : "Quick example"}</span>
+              </div>
+
+              <div className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/70 p-5">
+                <p className="text-sm text-slate-400">
+                  {isSpanish ? "Turno de ejemplo" : "Example shift"}
+                </p>
+                <p className="mt-2 text-4xl font-black tracking-tight text-white">
+                  {formatMoney(exampleShift.net)}
+                </p>
+                <p className="mt-2 text-sm text-slate-400">
+                  {isSpanish
+                    ? `${formatMoney(exampleShift.hourly)} por hora después de ${formatMoney(exampleShift.fuelCost)} en gasolina y ${formatMoney(exampleShift.taxSetAside)} apartados.`
+                    : `${formatMoney(exampleShift.hourly)} per hour after ${formatMoney(exampleShift.fuelCost)} in fuel and ${formatMoney(exampleShift.taxSetAside)} set aside.`}
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-3 text-sm">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
+                  <span className="text-slate-400">
+                    {isSpanish ? "Bruto del ejemplo" : "Example gross"}
+                  </span>
+                  <span className="font-semibold text-white">
+                    {formatMoney(exampleShift.gross)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
+                  <span className="text-slate-400">
+                    {isSpanish ? "Neto del ejemplo" : "Example net"}
+                  </span>
+                  <span className="font-semibold text-emerald-300">
+                    {formatMoney(exampleShift.net)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
+                  <span className="text-slate-400">
+                    {isSpanish ? "Turnos para la meta" : "Shifts to goal"}
+                  </span>
+                  <span className="font-semibold text-sky-300">
+                    {Number.isFinite(exampleShift.shiftsToGoal) && exampleShift.shiftsToGoal > 0
+                      ? exampleShift.shiftsToGoal.toFixed(1)
+                      : "0.0"}
+                  </span>
+                </div>
+              </div>
+            </Panel>
+
+            <Panel>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
+                <Target className="h-4 w-4 text-sky-400" />
+                <span>{isSpanish ? "Qué cambia cada ajuste" : "What each setting changes"}</span>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                  <p className="text-sm font-medium text-white">
+                    {isSpanish ? "Impuestos" : "Tax reserve"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                    {isSpanish
+                      ? "Subir este porcentaje reduce la ganancia neta estimada para que tu pago real sea más conservador."
+                      : "Raising this percentage lowers estimated net earnings so your real-pay view stays more conservative."}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                  <p className="text-sm font-medium text-white">
+                    {isSpanish ? "MPG y gasolina" : "MPG and gas"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                    {isSpanish
+                      ? "Estos valores controlan cuánto descuenta WIWI por manejo en cada turno."
+                      : "These values control how much WIWI subtracts for driving on every shift."}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                  <p className="text-sm font-medium text-white">
+                    {isSpanish ? "Meta semanal" : "Weekly goal"}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">
+                    {isSpanish
+                      ? "Tu panel la usa para mostrar progreso, restante y ritmo semanal."
+                      : "Your dashboard uses it to show progress, remaining target, and weekly pace."}
+                  </p>
+                </div>
+              </div>
+            </Panel>
+            {showProSurface ? (
+              <Panel className="relative overflow-hidden border-sky-500/20">
+
+                <div className="relative">
+                  <div className="flex items-center gap-2 text-sm text-slate-400">
+                    <Crown className="h-4 w-4 text-sky-400" />
+                    <span>{isSpanish ? "Plan" : "Plan"}</span>
+                  </div>
+
+                  <p className="mt-4 text-xs uppercase tracking-[0.24em] text-sky-300">
+                    {isSpanish ? "Estado actual" : "Current status"}
+                  </p>
+                  <h2 className="mt-3 text-3xl font-black tracking-tight text-white">
+                    {isLoadingPlan ? "..." : getPlanName(plan)}
+                  </h2>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">
+                    {getPlanSummary(plan, language)}
+                  </p>
+
+                  <div className="mt-5 space-y-3">
+                    {proPreviewFeatures.map((feature) => (
+                      <div
+                        key={feature.label}
+                        className="rounded-2xl border border-slate-800 bg-slate-950/70 px-4 py-3"
+                      >
+                        <p className="text-sm font-semibold text-white">
+                          {feature.label}
+                        </p>
+                        <p className="mt-1 text-xs leading-5 text-slate-500">
+                          {feature.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Link
+                    href="/pro"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-sky-400"
+                  >
+                    <span>{isSpanish ? "Ver WIWI Pro" : "View WIWI Pro"}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </Panel>
+            ) : null}
 
             <Panel>
               <div className="flex items-center gap-2 text-sm text-slate-400">
@@ -808,104 +835,9 @@ export default function SettingsPage() {
                 </span>
               </button>
             </Panel>
-
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <TrendingUp className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Ejemplo rápido" : "Quick example"}</span>
-              </div>
-
-              <div className="mt-5 rounded-3xl border border-slate-800 bg-slate-900/70 p-5">
-                <p className="text-sm text-slate-400">
-                  {isSpanish ? "Turno de ejemplo" : "Example shift"}
-                </p>
-                <p className="mt-2 text-4xl font-black tracking-tight text-white">
-                  {formatMoney(exampleShift.net)}
-                </p>
-                <p className="mt-2 text-sm text-slate-400">
-                  {isSpanish
-                    ? `${formatMoney(exampleShift.hourly)} por hora después de ${formatMoney(exampleShift.fuelCost)} en gasolina y ${formatMoney(exampleShift.taxSetAside)} apartados.`
-                    : `${formatMoney(exampleShift.hourly)} per hour after ${formatMoney(exampleShift.fuelCost)} in fuel and ${formatMoney(exampleShift.taxSetAside)} set aside.`}
-                </p>
-              </div>
-
-              <div className="mt-5 space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Bruto del ejemplo" : "Example gross"}
-                  </span>
-                  <span className="font-semibold text-white">
-                    {formatMoney(exampleShift.gross)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Neto del ejemplo" : "Example net"}
-                  </span>
-                  <span className="font-semibold text-emerald-300">
-                    {formatMoney(exampleShift.net)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-950/80 px-4 py-3">
-                  <span className="text-slate-400">
-                    {isSpanish ? "Turnos para la meta" : "Shifts to goal"}
-                  </span>
-                  <span className="font-semibold text-sky-300">
-                    {Number.isFinite(exampleShift.shiftsToGoal) && exampleShift.shiftsToGoal > 0
-                      ? exampleShift.shiftsToGoal.toFixed(1)
-                      : "0.0"}
-                  </span>
-                </div>
-              </div>
-            </Panel>
-
-            <Panel>
-              <div className="flex items-center gap-2 text-sm text-slate-400">
-                <Target className="h-4 w-4 text-sky-400" />
-                <span>{isSpanish ? "Qué cambia cada ajuste" : "What each setting changes"}</span>
-              </div>
-
-              <div className="mt-5 space-y-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "Impuestos" : "Tax reserve"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Subir este porcentaje reduce la ganancia neta estimada para que tu pago real sea más conservador."
-                      : "Raising this percentage lowers estimated net earnings so your real-pay view stays more conservative."}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "MPG y gasolina" : "MPG and gas"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Estos valores controlan cuánto descuenta WIWI por manejo en cada turno."
-                      : "These values control how much WIWI subtracts for driving on every shift."}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
-                  <p className="text-sm font-medium text-white">
-                    {isSpanish ? "Meta semanal" : "Weekly goal"}
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    {isSpanish
-                      ? "Tu panel la usa para mostrar progreso, restante y ritmo semanal."
-                      : "Your dashboard uses it to show progress, remaining target, and weekly pace."}
-                  </p>
-                </div>
-              </div>
-            </Panel>
           </div>
         </div>
 
-        <div className="mt-6">
-          <CostProfileManager />
-        </div>
       </WiwiShell>
     </AuthGuard>
   );
