@@ -1,5 +1,29 @@
 import UIKit
+import WebKit
 import Capacitor
+
+final class WIWIBridgeViewController: CAPBridgeViewController {
+    override func capacitorDidLoad() {
+        super.capacitorDidLoad()
+        guard let webView = webView else { return }
+
+        // Keep keyboard-driven scrolling below the status bar. The web UI
+        // still handles the side insets and the home indicator.
+        let container = UIView()
+        container.backgroundColor = UIColor(red: 16/255, green: 18/255, blue: 17/255, alpha: 1)
+        statusBarStyle = .lightContent
+        view = container
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        webView.clipsToBounds = true
+        container.addSubview(webView)
+        NSLayoutConstraint.activate([
+            webView.topAnchor.constraint(equalTo: container.safeAreaLayoutGuide.topAnchor),
+            webView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            webView.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+        ])
+    }
+}
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {

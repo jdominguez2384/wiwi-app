@@ -1,11 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  formatTaxPercentInput,
   getLocalDateInputValue,
   getNonNegativeNumber,
   getPositiveNumber,
   isNonNegativeDecimalInput,
 } from "../lib/shiftForm.ts";
+
+test("saved tax rates reopen as clean, editable percentages", () => {
+  for (const value of ["0", "7", "14", "29", "7.125", "0.00000001", "100"]) {
+    const text = formatTaxPercentInput(Number(value) / 100);
+    assert.equal(text, value);
+    assert.ok(isNonNegativeDecimalInput(text));
+  }
+});
 
 test("formats a date using local calendar fields", () => {
   const localLateNight = new Date(2026, 7, 6, 23, 45);

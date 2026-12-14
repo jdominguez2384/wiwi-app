@@ -40,6 +40,7 @@ import { getApiUrl } from "../../lib/api";
 import { PRO_BILLING_ENABLED } from "../../lib/billing";
 import { updateUserSettings } from "../../lib/data/settings";
 import {
+  formatTaxPercentInput,
   getNonNegativeNumber,
   getPositiveNumber,
   isNonNegativeDecimalInput,
@@ -73,7 +74,7 @@ export default function SettingsPage() {
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
 
   useEffect(() => {
-    setTaxRatePercent(String(settings.taxRate * 100));
+    setTaxRatePercent(formatTaxPercentInput(settings.taxRate));
     setMpg(String(settings.mpg));
     setGasPrice(String(settings.gasPrice));
     setWeeklyGoal(String(settings.weeklyGoal));

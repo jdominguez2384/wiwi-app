@@ -196,10 +196,17 @@ try {
   await page.waitForSelector("dialog", { state: "detached" });
   assert.equal(rows.length, 5);
   await goto("settings");
+  await page.fill("#settings-tax-rate", "7");
   await page.fill("#settings-weekly-goal", "650");
   await button("Save settings").click();
   await page.getByRole("status").filter({ hasText: "Settings saved." }).waitFor();
   assert.equal(settings.weekly_goal, 650);
+  assert.equal(settings.tax_rate, 0.07);
+  await page.locator(".masthead .brand").click();
+  await page.waitForURL(/\/dashboard\/?$/);
+  await page.waitForSelector(".meter");
+  await goto("settings");
+  assert.equal(await page.inputValue("#settings-tax-rate"), "7");
   await button("Account").click();
   await page
     .locator(".settings-grid:visible")

@@ -38,7 +38,7 @@ export function WiwiShell({
       <div className="relative z-10">
         <nav className="masthead sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 lg:px-8">
-            <Link href="/" aria-label="WIWI" className="brand">
+            <Link href={mobileNavigation ? "/dashboard" : "/"} aria-label="WIWI" className="brand">
               <WiwiMark className="street-mark" />
               <span>Was It Worth It?</span>
             </Link>

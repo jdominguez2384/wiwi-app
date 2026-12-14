@@ -27,6 +27,7 @@ import {
 } from "../lib/costProfiles";
 import type { CostProfile } from "../lib/domain";
 import {
+  formatTaxPercentInput,
   getNonNegativeNumber,
   getPositiveNumber,
   isNonNegativeDecimalInput,
@@ -78,7 +79,7 @@ export function CostProfileManager() {
     setEditingId(profile.id);
     setForm({
       name: profile.name,
-      taxPercent: String(profile.taxRate * 100),
+      taxPercent: formatTaxPercentInput(profile.taxRate),
       mpg: String(profile.mpg),
       gasPrice: String(profile.gasPrice),
     });
